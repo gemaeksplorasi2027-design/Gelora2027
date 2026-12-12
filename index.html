@@ -42,7 +42,6 @@
     .gsm-box-shadow {
       box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     }
-    /* Sembunyikan scrollbar horizontal di tab mobile */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -51,72 +50,106 @@
   <div class="topo-bg"></div>
 
   <div>
-    <!-- Header Terpusat -->
+    <!-- Header Ringkas & Collapsible di HP -->
     <header class="bg-[#4A2331]/95 backdrop-blur-md text-white border-b border-white/15 sticky top-0 z-30 gsm-box-shadow">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
+      <div class="max-w-6xl mx-auto px-4 py-2.5 md:py-3 flex items-center justify-between gap-3">
+        <!-- Logo & Judul -->
+        <div class="flex items-center gap-2.5 min-w-0">
           <img src="logo.png" alt="Logo HIMASIKA" onerror="this.style.display='none'"
-            class="h-11 w-auto object-contain rounded-lg" />
-          <div>
-            <p class="font-subheadline text-[11px] uppercase tracking-widest text-[#C4D6DE]">
+            class="h-9 md:h-11 w-auto object-contain rounded-lg shrink-0" />
+          <div class="truncate">
+            <p class="font-subheadline text-[10px] md:text-[11px] uppercase tracking-widest text-[#C4D6DE] truncate">
               HIMASIKA ITS | Kabinet Gema Eksplorasi
             </p>
-            <h1 class="font-headline font-extrabold text-lg md:text-2xl tracking-tight text-white gsm-text-shadow leading-none mt-0.5">
-              Portal Administrasi
-            </h1>
+            <div class="flex items-center gap-2">
+              <h1 class="font-headline font-extrabold text-base md:text-2xl tracking-tight text-white gsm-text-shadow leading-tight truncate">
+                Portal Administrasi
+              </h1>
+              <span id="mobileActiveBadge" class="md:hidden font-subheadline text-[10px] font-bold bg-[#1C7C8C] text-white px-2 py-0.5 rounded-full">
+                Sekretaris
+              </span>
+            </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button type="button" id="btnAddContact"
-            class="hidden font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
+        <!-- Tombol Toggle Buka/Tutup Header (Muncul di HP) -->
+        <button type="button" id="btnToggleHeader" aria-expanded="false"
+          class="md:hidden inline-flex items-center gap-1.5 font-subheadline text-xs font-semibold bg-white/15 hover:bg-white/25 border border-white/20 text-white px-3 py-1.5 rounded-xl shrink-0 transition cursor-pointer">
+          <span id="toggleHeaderLabel">Menu</span>
+          <svg id="toggleHeaderIcon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Tombol Admin (Desktop) -->
+        <div class="hidden md:flex items-center gap-2">
+          <button type="button" data-trigger="add-contact"
+            class="admin-only hidden font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
             + Tambah CP
           </button>
-          <button type="button" id="btnAdd"
-            class="hidden font-subheadline bg-[#1C7C8C] hover:bg-[#156370] text-white text-xs font-semibold px-3.5 py-2 rounded-xl gsm-box-shadow transition cursor-pointer">
+          <button type="button" data-trigger="add-link"
+            class="admin-only hidden font-subheadline bg-[#1C7C8C] hover:bg-[#156370] text-white text-xs font-semibold px-3.5 py-2 rounded-xl gsm-box-shadow transition cursor-pointer">
             + Tambah Tautan
           </button>
-          <button type="button" id="btnAuth"
-            class="font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+          <button type="button" data-trigger="auth"
+            class="auth-btn font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
             Login Admin
           </button>
         </div>
       </div>
 
-      <!-- Navigasi Halaman per Bidang / Divisi -->
-      <div class="bg-[#361823]/90 border-t border-white/10">
-        <div id="divisionTabs" class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <!-- Tab halaman diisi otomatis oleh JS -->
+      <!-- Panel Collapsible: Navigasi Bidang & Tombol Admin Mobile -->
+      <div id="headerDrawer" class="hidden md:block bg-[#361823]/95 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+          <!-- Tab Halaman -->
+          <div id="divisionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+
+          <!-- Tombol Admin di dalam Drawer HP -->
+          <div class="flex md:hidden items-center gap-2 pt-2 border-t border-white/10">
+            <button type="button" data-trigger="add-contact"
+              class="admin-only hidden flex-1 font-subheadline bg-white/15 text-white text-xs font-semibold py-2 rounded-xl text-center">
+              + Tambah CP
+            </button>
+            <button type="button" data-trigger="add-link"
+              class="admin-only hidden flex-1 font-subheadline bg-[#1C7C8C] text-white text-xs font-semibold py-2 rounded-xl text-center">
+              + Tambah Tautan
+            </button>
+            <button type="button" data-trigger="auth"
+              class="auth-btn flex-1 font-subheadline bg-white/15 border border-white/25 text-white text-xs font-semibold py-2 rounded-xl text-center">
+              Login Admin
+            </button>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- Hero Banner Dinamis per Halaman -->
-    <section class="max-w-6xl mx-auto px-4 pt-7 pb-3 text-center">
-      <span id="pageBadge" class="inline-block font-subheadline text-xs font-semibold tracking-wider uppercase bg-[#4A2331] text-white px-3.5 py-1 rounded-full gsm-box-shadow mb-2.5">
-        Bidang Kesekretariatan
+    <!-- Hero Banner -->
+    <section class="max-w-6xl mx-auto px-4 pt-6 pb-2 text-center">
+      <span id="pageBadge" class="inline-block font-subheadline text-xs font-semibold tracking-wider uppercase bg-[#4A2331] text-white px-3.5 py-1 rounded-full gsm-box-shadow mb-2">
+        Bidang Sekretaris
       </span>
       <h2 id="pageTitle" class="font-headline font-bold text-2xl md:text-4xl text-[#4A2331] gsm-text-shadow">
-        Kesekretariatan
+        Sekretaris
       </h2>
-      <p id="pageSubtitle" class="font-subheadline text-sm md:text-base text-[#3D262E] max-w-2xl mx-auto mt-1.5">
+      <p id="pageSubtitle" class="font-subheadline text-xs md:text-base text-[#3D262E] max-w-2xl mx-auto mt-1.5">
         Direktori SOP persuratan, pengajuan nomor surat &amp; sertifikat, proposal, LPJ, serta peminjaman inventaris dan sekretariat.
       </p>
+
+      <!-- Tombol Pindah Halaman Cepat (Non-sticky, nyaman di HP) -->
+      <div id="inlineDivisionPills" class="flex flex-wrap justify-center gap-2 mt-4"></div>
     </section>
 
     <!-- Main Content -->
     <main class="max-w-6xl mx-auto px-4 py-4 pb-12">
 
-      <!-- Section Contact Person (CP) per Halaman -->
+      <!-- Section Contact Person (CP) -->
       <section id="cpSection" class="mb-7">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between mb-2.5">
           <h3 class="font-subheadline text-xs font-bold uppercase tracking-wider text-[#4A2331]">
             Narahubung &amp; Pembagian Tugas
           </h3>
         </div>
-        <div id="cpGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Kartu CP diisi otomatis -->
-        </div>
+        <div id="cpGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
       <!-- Search & Filter Bar -->
@@ -149,8 +182,8 @@
       <!-- Links Grid -->
       <div id="linksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
       <div id="emptyState" class="hidden text-center font-subheadline text-[#4A2331] py-12 px-4 text-sm bg-white/75 rounded-2xl gsm-box-shadow">
-        <p class="font-semibold text-base mb-1">Belum ada tautan berkas di halaman ini.</p>
-        <p class="text-xs text-slate-600">Admin dapat menambahkan SOP, template, atau database melalui tombol <strong>+ Tambah Tautan</strong> setelah login.</p>
+        <p class="font-semibold text-base mb-1">Tidak ada dokumen atau tautan yang cocok.</p>
+        <p class="text-xs text-slate-600">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
       </div>
     </main>
   </div>
@@ -173,7 +206,7 @@
   <div id="loginModal" class="fixed inset-0 bg-[#241218]/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 gsm-box-shadow border border-[#C4D6DE]">
       <h3 class="font-subheadline text-lg font-bold text-[#4A2331] mb-1">Login Admin</h3>
-      <p class="text-xs text-slate-500 mb-4">Masuk untuk mengelola tautan berkas dan narahubung.</p>
+      <p class="text-xs text-slate-500 mb-4">Masuk untuk mengisi tautan berkas dan memperbarui CP.</p>
       <form id="loginForm" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
@@ -201,11 +234,11 @@
         <input type="hidden" id="itemId">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Halaman / Bidang / Divisi</label>
-          <input type="text" id="itemDivisi" list="divisiList" placeholder="Pilih atau ketik nama divisi baru..." required
+          <input type="text" id="itemDivisi" list="divisiList" placeholder="Sekretaris / Bendahara / Divisi lain..." required
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none">
           <datalist id="divisiList">
-            <option value="Kesekretariatan">
-            <option value="Kebendaharaan">
+            <option value="Sekretaris">
+            <option value="Bendahara">
             <option value="Dalam Negeri">
             <option value="PSDM">
             <option value="Adkesma">
@@ -216,17 +249,17 @@
             <option value="Pengembangan Sosial">
             <option value="BSO Physics Summit">
           </datalist>
-          <p class="text-[11px] text-slate-500 mt-1">Ketik nama divisi baru jika ingin membuat tab halaman baru otomatis.</p>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Berkas</label>
-          <input type="text" id="itemKategori" list="kategoriList" placeholder="Contoh: Pengajuan Nomor Surat, Peminjaman, SOP Keuangan" required
+          <input type="text" id="itemKategori" list="kategoriList" placeholder="Contoh: Proposal & LPJ, Peminjaman, SOP Keuangan" required
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#1C7C8C] outline-none">
           <datalist id="kategoriList">
             <option value="Administrasi & Persuratan">
-            <option value="Pengajuan Nomor Surat & Sertifikat">
             <option value="Proposal & LPJ">
             <option value="Peminjaman Ruangan & Inventaris">
+            <option value="Persuratan Lainnya">
+            <option value="Database & Notulensi">
             <option value="SOP & Alur Keuangan">
             <option value="Template RAB & SPJ">
             <option value="Kas & Transparansi">
@@ -234,12 +267,12 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kebutuhan / Dokumen</label>
-          <input type="text" id="itemKebutuhan" placeholder="Contoh: Form Pengajuan Nomor Surat" required
+          <input type="text" id="itemKebutuhan" placeholder="Contoh: Template Proposal Kegiatan" required
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#1C7C8C] outline-none">
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">URL / Link</label>
-          <input type="url" id="itemLink" placeholder="https://..." required
+          <input type="url" id="itemLink" placeholder="https://docs.google.com/..." required
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#1C7C8C] outline-none">
         </div>
         <div>
@@ -268,12 +301,12 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan</label>
-          <input type="text" id="cpJabatan" placeholder="Contoh: Sekretaris 2, Bendahara 1, Kadep Adkesma" required
+          <input type="text" id="cpJabatan" placeholder="Contoh: Sekretaris 2, Bendahara 1" required
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none">
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pengurus</label>
-          <input type="text" id="cpNama" placeholder="Contoh: Salwa (atau ketik Menyusul)" required
+          <input type="text" id="cpNama" placeholder="Contoh: Salwa (atau Menyusul)" required
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none">
         </div>
         <div>
@@ -298,30 +331,82 @@
     const API_URL = "https://script.google.com/macros/s/AKfycby3OgEWQiKRM0HBxNx8dGVRPj9Fj5mcPr4LNjcYqOiSa04_fbTytEVcU0Vf70fuKJu-ow/exec";
 
     const DEFAULT_CONTACTS = [
-      { id: 'default-sekre-1', divisi: 'Kesekretariatan', jabatan: 'Sekretaris 1', nama: 'Salwa', wa: '081362192288', tugas: 'Administrasi persuratan, pengajuan nomor surat & sertifikat, proposal, dan LPJ.' },
-      { id: 'default-sekre-2', divisi: 'Kesekretariatan', jabatan: 'Sekretaris 2', nama: 'Menyusul', wa: '', tugas: 'Inventaris himpunan, peminjaman sekretariat, serta peminjaman ruangan & barang.' },
-      { id: 'default-bendahara-1', divisi: 'Kebendaharaan', jabatan: 'Bendahara 1', nama: 'Menyusul', wa: '', tugas: 'SOP kebendaharaan, penyusunan RAB, dan alur pengajuan dana (IKOMA / Ditmawa / Departemen).' },
-      { id: 'default-bendahara-2', divisi: 'Kebendaharaan', jabatan: 'Bendahara 2', nama: 'Menyusul', wa: '', tugas: 'Pelaporan SPJ keuangan, kas himpunan, dan transparansi keuangan.' }
+      { id: 'default-sekre-1', divisi: 'Sekretaris', jabatan: 'Sekretaris 1', nama: 'Salwa', wa: '081362192288', tugas: 'Administrasi persuratan, pengajuan nomor surat & sertifikat, proposal, dan LPJ.' },
+      { id: 'default-sekre-2', divisi: 'Sekretaris', jabatan: 'Sekretaris 2', nama: 'Menyusul', wa: '', tugas: 'Inventaris himpunan, peminjaman sekretariat, serta peminjaman ruangan & barang.' },
+      { id: 'default-bendahara-1', divisi: 'Bendahara', jabatan: 'Bendahara 1', nama: 'Menyusul', wa: '', tugas: 'SOP bendahara, penyusunan RAB, dan alur pengajuan dana (IKOMA / Ditmawa / Departemen).' },
+      { id: 'default-bendahara-2', divisi: 'Bendahara', jabatan: 'Bendahara 2', nama: 'Menyusul', wa: '', tugas: 'Pelaporan SPJ keuangan, kas himpunan, dan transparansi keuangan.' }
+    ];
+
+    // Daftar berkas dasar siap diisi link-nya oleh Admin
+    const STARTER_LINKS = [
+      // SEKRETARIS
+      { id: 'starter-sek-1', divisi: 'Sekretaris', kategori: 'Administrasi & Persuratan', kebutuhan: 'Buku Pegangan HIMASIKA ITS', link: '', keterangan: 'Pedoman utama tata kelola administrasi, persuratan, dan alur birokrasi HIMASIKA ITS.' },
+      { id: 'starter-sek-2', divisi: 'Sekretaris', kategori: 'Administrasi & Persuratan', kebutuhan: 'SOP & Pengajuan Nomor Surat / Sertifikat', link: '', keterangan: 'Alur dan formulir permintaan nomor surat resmi maupun nomor sertifikat kegiatan.' },
+      { id: 'starter-sek-3', divisi: 'Sekretaris', kategori: 'Proposal & LPJ', kebutuhan: 'SOP Proposal dan LPJ Kegiatan', link: '', keterangan: 'Ketentuan sistematika penulisan, alur asistensi, dan batas waktu pengumpulan Proposal & LPJ.' },
+      { id: 'starter-sek-4', divisi: 'Sekretaris', kategori: 'Proposal & LPJ', kebutuhan: 'Template Proposal Kegiatan', link: '', keterangan: 'Format standar proposal kegiatan (wajib Copy file terlebih dahulu sebelum mengedit).' },
+      { id: 'starter-sek-5', divisi: 'Sekretaris', kategori: 'Proposal & LPJ', kebutuhan: 'Template LPJ Kegiatan', link: '', keterangan: 'Format standar Laporan Pertanggungjawaban kegiatan (wajib Copy file terlebih dahulu).' },
+      { id: 'starter-sek-6', divisi: 'Sekretaris', kategori: 'Proposal & LPJ', kebutuhan: 'Pengumpulan Proposal dan LPJ ACC', link: '', keterangan: 'Folder/tautan unggah berkas final Proposal dan LPJ yang telah disetujui.' },
+      { id: 'starter-sek-7', divisi: 'Sekretaris', kategori: 'Peminjaman Ruangan & Inventaris', kebutuhan: 'SOP & Jadwal Peminjaman Sekretariat', link: '', keterangan: 'Aturan penggunaan ruang sekretariat HIMASIKA ITS dan pengecekan jadwal peminjaman.' },
+      { id: 'starter-sek-8', divisi: 'Sekretaris', kategori: 'Peminjaman Ruangan & Inventaris', kebutuhan: 'SOP Peminjaman Inventaris HIMASIKA ITS', link: '', keterangan: 'Daftar inventaris himpunan, ketentuan tarif/jaminan, dan prosedur peminjaman.' },
+      { id: 'starter-sek-9', divisi: 'Sekretaris', kategori: 'Peminjaman Ruangan & Inventaris', kebutuhan: 'Template Surat Peminjaman Ruangan BMA', link: '', keterangan: 'Digunakan untuk meminjam ruangan di luar departemen yang dinaungi BMA ITS (cek jadwal reservasi dulu).' },
+      { id: 'starter-sek-10', divisi: 'Sekretaris', kategori: 'Peminjaman Ruangan & Inventaris', kebutuhan: 'Template Surat Peminjaman Ruangan Departemen', link: '', keterangan: 'Digunakan untuk peminjaman ruang kelas/teater di lingkungan Departemen Fisika ITS.' },
+      { id: 'starter-sek-11', divisi: 'Sekretaris', kategori: 'Peminjaman Ruangan & Inventaris', kebutuhan: 'Template Surat Peminjaman Barang', link: '', keterangan: 'Format surat peminjaman inventaris himpunan maupun barang/fasilitas departemen.' },
+      { id: 'starter-sek-12', divisi: 'Sekretaris', kategori: 'Persuratan Lainnya', kebutuhan: 'Template Surat Izin Keramaian', link: '', keterangan: 'Digunakan untuk agenda/kegiatan yang memerlukan surat izin keramaian.' },
+      { id: 'starter-sek-13', divisi: 'Sekretaris', kategori: 'Persuratan Lainnya', kebutuhan: 'Template Surat Undangan & Pengantar Sertifikat', link: '', keterangan: 'Format surat undangan sambutan Kahima serta surat pengantar sertifikat.' },
+      { id: 'starter-sek-14', divisi: 'Sekretaris', kategori: 'Database & Notulensi', kebutuhan: 'Template Notulensi & Database Fungsionaris', link: '', keterangan: 'Format standar notulensi rapat/forum resmi serta database pengurus aktif.' },
+
+      // BENDAHARA
+      { id: 'starter-ben-1', divisi: 'Bendahara', kategori: 'SOP & Alur Keuangan', kebutuhan: 'SOP Keuangan HIMASIKA ITS', link: '', keterangan: 'Panduan pengelolaan keuangan, bukti transaksi sah, dan pertanggungjawaban dana.' },
+      { id: 'starter-ben-2', divisi: 'Bendahara', kategori: 'SOP & Alur Keuangan', kebutuhan: 'Alur Pengajuan Dana IKOMA / Ditmawa', link: '', keterangan: 'Prosedur dan kelengkapan berkas pengajuan dana kemahasiswaan ke IKOMA atau Ditmawa.' },
+      { id: 'starter-ben-3', divisi: 'Bendahara', kategori: 'SOP & Alur Keuangan', kebutuhan: 'Alur Pengajuan Dana Departemen', link: '', keterangan: 'Tata cara pengajuan anggaran kegiatan melalui Departemen Fisika ITS.' },
+      { id: 'starter-ben-4', divisi: 'Bendahara', kategori: 'Template RAB & SPJ', kebutuhan: 'Template Format RAB Kegiatan', link: '', keterangan: 'Format penyusunan Rencana Anggaran Biaya kegiatan (wajib Copy file terlebih dahulu).' },
+      { id: 'starter-ben-5', divisi: 'Bendahara', kategori: 'Template RAB & SPJ', kebutuhan: 'Template Format SPJ Keuangan', link: '', keterangan: 'Format rekap nota dan Surat Pertanggungjawaban keuangan kegiatan.' },
+      { id: 'starter-ben-6', divisi: 'Bendahara', kategori: 'Kas & Transparansi', kebutuhan: 'Kas HIMASIKA ITS', link: '', keterangan: 'Informasi rekening/pembayaran kas pengurus dan tautan konfirmasi pembayaran.' },
+      { id: 'starter-ben-7', divisi: 'Bendahara', kategori: 'Kas & Transparansi', kebutuhan: 'Transparansi Kas HIMASIKA ITS', link: '', keterangan: 'Laporan pemasukan, pengeluaran, dan posisi saldo kas himpunan.' }
     ];
 
     const PAGE_DESCRIPTIONS = {
-      'Kesekretariatan': {
-        badge: 'Bidang Kesekretariatan',
-        title: 'Kesekretariatan',
+      'Sekretaris': {
+        badge: 'Bidang Sekretaris',
+        title: 'Sekretaris',
         subtitle: 'Direktori SOP persuratan, pengajuan nomor surat & sertifikat, proposal, LPJ, serta peminjaman inventaris dan sekretariat.'
       },
-      'Kebendaharaan': {
-        badge: 'Bidang Kebendaharaan',
-        title: 'Kebendaharaan',
+      'Bendahara': {
+        badge: 'Bidang Bendahara',
+        title: 'Bendahara',
         subtitle: 'Direktori SOP keuangan, format RAB & SPJ, alur pengajuan dana, serta transparansi kas HIMASIKA ITS.'
       }
     };
 
     let allLinks = [];
     let allContacts = [...DEFAULT_CONTACTS];
-    let currentDivision = 'Kesekretariatan';
+    let currentDivision = 'Sekretaris';
     let isAdmin = false;
     let adminCreds = { username: '', password: '' };
+    let isHeaderOpen = false;
+
+    function normalizeDivision(raw) {
+      const val = String(raw || '').trim();
+      if (!val || val.toLowerCase() === 'kesekretariatan') return 'Sekretaris';
+      if (val.toLowerCase() === 'kebendaharaan') return 'Bendahara';
+      return val;
+    }
+
+    function getDismissedStarters() {
+      try {
+        return JSON.parse(localStorage.getItem('himasika_dismissed_starters') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function dismissStarter(id) {
+      const list = getDismissedStarters();
+      if (!list.includes(id)) {
+        list.push(id);
+        localStorage.setItem('himasika_dismissed_starters', JSON.stringify(list));
+      }
+    }
 
     function escapeHTML(str) {
       return String(str || '')
@@ -339,36 +424,76 @@
       return 'https://wa.me/' + clean;
     }
 
+    function setHeaderDrawer(open) {
+      isHeaderOpen = open;
+      const drawer = document.getElementById('headerDrawer');
+      const icon = document.getElementById('toggleHeaderIcon');
+      const label = document.getElementById('toggleHeaderLabel');
+      const btn = document.getElementById('btnToggleHeader');
+
+      if (open) {
+        drawer.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+        label.textContent = 'Tutup';
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+        label.textContent = 'Menu';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
     function getDivisionsList() {
-      const base = ['Kesekretariatan', 'Kebendaharaan'];
-      const fromLinks = allLinks.map(x => String(x.divisi || '').trim()).filter(Boolean);
-      const fromContacts = allContacts.map(x => String(x.divisi || '').trim()).filter(Boolean);
+      const base = ['Sekretaris', 'Bendahara'];
+      const fromLinks = allLinks.map(x => normalizeDivision(x.divisi)).filter(Boolean);
+      const fromContacts = allContacts.map(x => normalizeDivision(x.divisi)).filter(Boolean);
       return [...new Set([...base, ...fromLinks, ...fromContacts])];
+    }
+
+    function selectDivision(div) {
+      currentDivision = div;
+      window.location.hash = encodeURIComponent(div.toLowerCase());
+      document.getElementById('categoryFilter').value = 'ALL';
+      setHeaderDrawer(false);
+      updatePageView();
     }
 
     function renderDivisionTabs() {
       const tabsEl = document.getElementById('divisionTabs');
+      const pillsEl = document.getElementById('inlineDivisionPills');
       const divisions = getDivisionsList();
+
       if (!divisions.includes(currentDivision)) {
         currentDivision = divisions[0];
       }
 
+      document.getElementById('mobileActiveBadge').textContent = currentDivision;
       tabsEl.innerHTML = '';
+      pillsEl.innerHTML = '';
+
       divisions.forEach(div => {
         const isActive = div === currentDivision;
+
+        // Tab di dalam Header
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = div;
         btn.className = isActive
           ? 'font-subheadline whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-bold bg-[#1C7C8C] text-white gsm-box-shadow transition cursor-pointer'
           : 'font-subheadline whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition cursor-pointer';
-        btn.addEventListener('click', () => {
-          currentDivision = div;
-          window.location.hash = encodeURIComponent(div.toLowerCase());
-          document.getElementById('categoryFilter').value = 'ALL';
-          updatePageView();
-        });
+        btn.addEventListener('click', () => selectDivision(div));
         tabsEl.appendChild(btn);
+
+        // Pill cepat di bawah Hero
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.textContent = div;
+        pill.className = isActive
+          ? 'font-subheadline px-4 py-1.5 rounded-full text-xs font-bold bg-[#4A2331] text-white gsm-box-shadow transition cursor-pointer'
+          : 'font-subheadline px-4 py-1.5 rounded-full text-xs font-semibold bg-white/80 text-[#4A2331] hover:bg-white border border-white transition cursor-pointer';
+        pill.addEventListener('click', () => selectDivision(div));
+        pillsEl.appendChild(pill);
       });
     }
 
@@ -393,7 +518,7 @@
     function renderContacts() {
       const cpSection = document.getElementById('cpSection');
       const cpGrid = document.getElementById('cpGrid');
-      const divContacts = allContacts.filter(c => String(c.divisi || '').toLowerCase() === currentDivision.toLowerCase());
+      const divContacts = allContacts.filter(c => normalizeDivision(c.divisi).toLowerCase() === currentDivision.toLowerCase());
 
       if (divContacts.length === 0 && !isAdmin) {
         cpSection.classList.add('hidden');
@@ -406,7 +531,7 @@
       if (divContacts.length === 0 && isAdmin) {
         cpGrid.innerHTML = `
           <div class="col-span-full bg-white/75 rounded-2xl p-4 text-center text-xs text-slate-600 border border-white">
-            Belum ada narahubung untuk halaman <strong>${escapeHTML(currentDivision)}</strong>. Klik <strong>+ Tambah CP</strong> di atas untuk menambahkan.
+            Belum ada narahubung untuk halaman <strong>${escapeHTML(currentDivision)}</strong>. Buka <strong>Menu &gt; + Tambah CP</strong> untuk menambahkan.
           </div>`;
         return;
       }
@@ -451,7 +576,7 @@
     function populateCategories() {
       const select = document.getElementById('categoryFilter');
       const currentVal = select.value;
-      const divLinks = allLinks.filter(item => String(item.divisi || 'Kesekretariatan').toLowerCase() === currentDivision.toLowerCase());
+      const divLinks = allLinks.filter(item => normalizeDivision(item.divisi).toLowerCase() === currentDivision.toLowerCase());
       const categories = [...new Set(divLinks.map(item => item.kategori).filter(Boolean))];
       select.innerHTML = '<option value="ALL">Semua Kategori</option>';
       categories.forEach(cat => {
@@ -475,7 +600,7 @@
       const catFilter = document.getElementById('categoryFilter').value;
 
       const filtered = allLinks.filter(item => {
-        const itemDiv = String(item.divisi || 'Kesekretariatan').toLowerCase();
+        const itemDiv = normalizeDivision(item.divisi).toLowerCase();
         const matchDiv = itemDiv === currentDivision.toLowerCase();
         const matchCat = catFilter === 'ALL' || item.kategori === catFilter;
         const matchText = String(item.kebutuhan || '').toLowerCase().includes(search) ||
@@ -495,30 +620,42 @@
       container.classList.remove('hidden');
 
       filtered.forEach(item => {
+        const hasUrl = item.link && String(item.link).trim() !== '' && String(item.link).trim() !== '#';
         const card = document.createElement('div');
         card.className = 'bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-white/80 gsm-box-shadow hover:-translate-y-0.5 transition flex flex-col justify-between';
 
         const adminControls = isAdmin ? `
           <div class="flex gap-2 mt-3 pt-3 border-t border-slate-200/70">
             <button type="button" data-action="edit" data-id="${escapeHTML(item.id)}"
-              class="flex-1 font-subheadline text-xs font-semibold py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 transition cursor-pointer">Edit</button>
+              class="flex-1 font-subheadline text-xs font-semibold py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 transition cursor-pointer">
+              ${hasUrl ? 'Edit' : 'Isi Link'}
+            </button>
             <button type="button" data-action="delete" data-id="${escapeHTML(item.id)}"
               class="flex-1 font-subheadline text-xs font-semibold py-1.5 rounded-lg bg-red-100 text-red-800 hover:bg-red-200 transition cursor-pointer">Hapus</button>
           </div>` : '';
 
+        const mainAction = hasUrl
+          ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer"
+              class="block w-full text-center font-subheadline bg-gradient-to-r from-[#4A2331] to-[#1C7C8C] hover:opacity-95 text-white text-xs font-semibold py-2.5 rounded-xl transition">
+              Buka Dokumen / Tautan ↗
+            </a>`
+          : `<span class="block w-full text-center font-subheadline bg-slate-200/90 text-slate-500 text-xs font-semibold py-2.5 rounded-xl select-none">
+              Tautan Belum Diisi
+            </span>`;
+
         card.innerHTML = `
           <div>
-            <span class="inline-block font-subheadline text-[11px] font-semibold text-[#1C7C8C] bg-[#1C7C8C]/10 px-2.5 py-0.5 rounded-md mb-2.5">
-              ${escapeHTML(item.kategori || 'Umum')}
-            </span>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-block font-subheadline text-[11px] font-semibold text-[#1C7C8C] bg-[#1C7C8C]/10 px-2.5 py-0.5 rounded-md">
+                ${escapeHTML(item.kategori || 'Umum')}
+              </span>
+              ${!hasUrl && isAdmin ? '<span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">Draft</span>' : ''}
+            </div>
             <h3 class="font-subheadline font-bold text-[#4A2331] text-base leading-snug mb-1.5">${escapeHTML(item.kebutuhan)}</h3>
             <p class="text-xs text-slate-600 leading-relaxed mb-4">${escapeHTML(item.keterangan || 'Tidak ada catatan tambahan.')}</p>
           </div>
           <div>
-            <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer"
-              class="block w-full text-center font-subheadline bg-gradient-to-r from-[#4A2331] to-[#1C7C8C] hover:opacity-95 text-white text-xs font-semibold py-2.5 rounded-xl transition">
-              Buka Dokumen / Tautan ↗
-            </a>
+            ${mainAction}
             ${adminControls}
           </div>
         `;
@@ -527,20 +664,24 @@
     }
 
     function updateAdminUI() {
-      const btnAuth = document.getElementById('btnAuth');
-      const btnAdd = document.getElementById('btnAdd');
-      const btnAddContact = document.getElementById('btnAddContact');
-      if (isAdmin) {
-        btnAuth.textContent = 'Logout Admin';
-        btnAuth.classList.add('bg-red-600/80');
-        btnAdd.classList.remove('hidden');
-        btnAddContact.classList.remove('hidden');
-      } else {
-        btnAuth.textContent = 'Login Admin';
-        btnAuth.classList.remove('bg-red-600/80');
-        btnAdd.classList.add('hidden');
-        btnAddContact.classList.add('hidden');
-      }
+      const authBtns = document.querySelectorAll('.auth-btn');
+      const adminEls = document.querySelectorAll('.admin-only');
+
+      authBtns.forEach(btn => {
+        if (isAdmin) {
+          btn.textContent = 'Logout Admin';
+          btn.classList.add('bg-red-600/80');
+        } else {
+          btn.textContent = 'Login Admin';
+          btn.classList.remove('bg-red-600/80');
+        }
+      });
+
+      adminEls.forEach(el => {
+        if (isAdmin) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
       updatePageView();
     }
 
@@ -556,25 +697,48 @@
     }
 
     function openFormModal(item) {
-      document.getElementById('formModalTitle').textContent = item ? 'Edit Tautan' : 'Tambah Tautan Baru';
+      setHeaderDrawer(false);
+      document.getElementById('formModalTitle').textContent = item ? 'Edit / Isi Tautan' : 'Tambah Tautan Baru';
       document.getElementById('itemId').value = item ? item.id : '';
-      document.getElementById('itemDivisi').value = item ? (item.divisi || currentDivision) : currentDivision;
+      document.getElementById('itemDivisi').value = item ? normalizeDivision(item.divisi || currentDivision) : currentDivision;
       document.getElementById('itemKategori').value = item ? item.kategori : '';
       document.getElementById('itemKebutuhan').value = item ? item.kebutuhan : '';
-      document.getElementById('itemLink').value = item ? item.link : '';
+      document.getElementById('itemLink').value = (item && item.link && item.link !== '#') ? item.link : '';
       document.getElementById('itemKeterangan').value = item ? item.keterangan : '';
       toggleModal('formModal', true);
+      if (item && !item.link) {
+        setTimeout(() => document.getElementById('itemLink').focus(), 100);
+      }
     }
 
     function openContactModal(cp) {
+      setHeaderDrawer(false);
       document.getElementById('contactModalTitle').textContent = cp ? 'Edit Narahubung (CP)' : 'Tambah Narahubung Baru';
       document.getElementById('cpId').value = cp ? cp.id : '';
-      document.getElementById('cpDivisi').value = cp ? cp.divisi : currentDivision;
+      document.getElementById('cpDivisi').value = cp ? normalizeDivision(cp.divisi) : currentDivision;
       document.getElementById('cpJabatan').value = cp ? cp.jabatan : '';
       document.getElementById('cpNama').value = cp ? cp.nama : '';
       document.getElementById('cpWa').value = cp ? cp.wa : '';
       document.getElementById('cpTugas').value = cp ? cp.tugas : '';
       toggleModal('contactModal', true);
+    }
+
+    function mergeWithStarterLinks(sheetRows) {
+      const normalizedSheet = sheetRows.map(r => ({
+        ...r,
+        divisi: normalizeDivision(r.divisi)
+      }));
+      const existingNames = new Set(
+        normalizedSheet.map(r => normalizeDivision(r.divisi).toLowerCase() + '::' + String(r.kebutuhan || '').trim().toLowerCase())
+      );
+      const dismissed = getDismissedStarters();
+
+      const remainingStarters = STARTER_LINKS.filter(s => {
+        const key = s.divisi.toLowerCase() + '::' + s.kebutuhan.trim().toLowerCase();
+        return !existingNames.has(key) && !dismissed.includes(s.id);
+      });
+
+      return [...normalizedSheet, ...remainingStarters];
     }
 
     async function fetchLinks() {
@@ -597,9 +761,12 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
         if (json.status === 'success' && Array.isArray(json.data)) {
-          allLinks = json.data;
+          allLinks = mergeWithStarterLinks(json.data);
           if (Array.isArray(json.contacts) && json.contacts.length > 0) {
-            allContacts = json.contacts;
+            allContacts = json.contacts.map(c => ({
+              ...c,
+              divisi: normalizeDivision(c.divisi)
+            }));
           } else {
             allContacts = [...DEFAULT_CONTACTS];
           }
@@ -611,14 +778,22 @@
       } catch (err) {
         clearTimeout(timeoutId);
         loader.classList.add('hidden');
-        document.getElementById('errorMessage').textContent =
-          'Gagal memuat data dari Google Sheet. Pastikan tab bernama "Links" dan Web App Apps Script sudah di-deploy dengan akses "Siapa saja (Anyone)".';
-        errorBox.classList.remove('hidden');
+        // Tetap tampilkan starter links & CP agar web tetap bisa dipakai walau offline
+        allLinks = mergeWithStarterLinks([]);
+        updatePageView();
       }
     }
 
     async function deleteLink(id) {
-      if (!confirm('Yakin ingin menghapus tautan ini?')) return;
+      if (!confirm('Yakin ingin menghapus item ini?')) return;
+
+      if (String(id).startsWith('starter-')) {
+        dismissStarter(id);
+        allLinks = allLinks.filter(x => x.id !== id);
+        updatePageView();
+        return;
+      }
+
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -660,11 +835,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Cek hash URL jika membuka langsung #kebendaharaan atau divisi lain
       if (window.location.hash) {
         const hashVal = decodeURIComponent(window.location.hash.replace('#', '')).trim();
         if (hashVal) {
-          currentDivision = hashVal.charAt(0).toUpperCase() + hashVal.slice(1);
+          currentDivision = normalizeDivision(hashVal.charAt(0).toUpperCase() + hashVal.slice(1));
         }
       }
 
@@ -679,22 +853,38 @@
         }
       }
 
+      allLinks = mergeWithStarterLinks([]);
       updatePageView();
 
-      document.getElementById('btnAuth').addEventListener('click', () => {
-        if (isAdmin) {
-          isAdmin = false;
-          adminCreds = { username: '', password: '' };
-          sessionStorage.removeItem('himasika_admin');
-          updateAdminUI();
-        } else {
-          toggleModal('loginModal', true);
-          document.getElementById('loginUser').focus();
-        }
+      // Toggle buka/tutup header di HP
+      document.getElementById('btnToggleHeader').addEventListener('click', () => {
+        setHeaderDrawer(!isHeaderOpen);
       });
 
-      document.getElementById('btnAdd').addEventListener('click', () => openFormModal(null));
-      document.getElementById('btnAddContact').addEventListener('click', () => openContactModal(null));
+      // Delegasi tombol header (Desktop & Mobile)
+      document.querySelectorAll('.auth-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setHeaderDrawer(false);
+          if (isAdmin) {
+            isAdmin = false;
+            adminCreds = { username: '', password: '' };
+            sessionStorage.removeItem('himasika_admin');
+            updateAdminUI();
+          } else {
+            toggleModal('loginModal', true);
+            document.getElementById('loginUser').focus();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-trigger="add-link"]').forEach(btn => {
+        btn.addEventListener('click', () => openFormModal(null));
+      });
+
+      document.querySelectorAll('[data-trigger="add-contact"]').forEach(btn => {
+        btn.addEventListener('click', () => openContactModal(null));
+      });
+
       document.getElementById('closeLoginBtn').addEventListener('click', () => toggleModal('loginModal', false));
       document.getElementById('closeFormBtn').addEventListener('click', () => toggleModal('formModal', false));
       document.getElementById('closeContactBtn').addEventListener('click', () => toggleModal('contactModal', false));
@@ -765,11 +955,13 @@
         btn.textContent = 'Menyimpan...';
         btn.disabled = true;
 
-        const id = document.getElementById('itemId').value;
-        const targetDiv = document.getElementById('itemDivisi').value.trim() || 'Kesekretariatan';
+        const rawId = document.getElementById('itemId').value;
+        const isStarter = String(rawId).startsWith('starter-');
+        const targetDiv = normalizeDivision(document.getElementById('itemDivisi').value.trim() || 'Sekretaris');
+
         const payload = {
-          action: id ? 'edit' : 'add',
-          id: id,
+          action: (rawId && !isStarter) ? 'edit' : 'add',
+          id: isStarter ? '' : rawId,
           divisi: targetDiv,
           kategori: document.getElementById('itemKategori').value.trim(),
           kebutuhan: document.getElementById('itemKebutuhan').value.trim(),
@@ -787,6 +979,7 @@
           });
           const json = await res.json();
           if (json.status === 'success') {
+            if (isStarter) dismissStarter(rawId);
             currentDivision = targetDiv;
             toggleModal('formModal', false);
             fetchLinks();
@@ -807,7 +1000,7 @@
         btn.textContent = 'Menyimpan...';
         btn.disabled = true;
 
-        const targetDiv = document.getElementById('cpDivisi').value.trim() || currentDivision;
+        const targetDiv = normalizeDivision(document.getElementById('cpDivisi').value.trim() || currentDivision);
         const payload = {
           action: 'save_contact',
           id: document.getElementById('cpId').value,
@@ -835,7 +1028,7 @@
             alert(json.message);
           }
         } catch (err) {
-          alert('Gagal menyimpan data CP.');
+          alert('Gagal menyimpan data CP. Pastikan Apps Script sudah di-deploy ke Versi baru.');
         } finally {
           btn.textContent = 'Simpan CP';
           btn.disabled = false;
