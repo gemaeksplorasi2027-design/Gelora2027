@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Kesekretariatan HIMASIKA ITS | #GemaEksplorasi</title>
+  <title>Portal Administrasi HIMASIKA ITS | #GemaEksplorasi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +29,7 @@
       background-size: 600px 600px;
     }
 
+    /* Neue Machina khusus huruf saja sesuai aturan GSM */
     .font-headline {
       font-family: 'Neue Machina', 'Bricolage Grotesque', sans-serif;
     }
@@ -41,22 +42,24 @@
     .gsm-box-shadow {
       box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     }
+    /* Sembunyikan scrollbar horizontal di tab mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="flex flex-col justify-between">
   <div class="topo-bg"></div>
 
   <div>
-    <!-- Header -->
-    <header class="bg-[#4A2331]/90 backdrop-blur-md text-white border-b border-white/15 sticky top-0 z-30 gsm-box-shadow">
-      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+    <!-- Header Terpusat -->
+    <header class="bg-[#4A2331]/95 backdrop-blur-md text-white border-b border-white/15 sticky top-0 z-30 gsm-box-shadow">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <img src="logo
-            .png" alt="Logo HIMASIKA" onerror="this.style.display='none'"
-            class="h-10 w-auto object-contain bg-white/10 rounded-lg p-1" />
+          <img src="logo.png" alt="Logo HIMASIKA" onerror="this.style.display='none'"
+            class="h-11 w-auto object-contain rounded-lg" />
           <div>
             <p class="font-subheadline text-[11px] uppercase tracking-widest text-[#C4D6DE]">
-              Kesekretariatan HIMASIKA ITS
+              HIMASIKA ITS | Kabinet Gema Eksplorasi
             </p>
             <h1 class="font-headline font-extrabold text-lg md:text-2xl tracking-tight text-white gsm-text-shadow leading-none mt-0.5">
               Portal Administrasi
@@ -64,39 +67,63 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnAddContact"
+            class="hidden font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
+            + Tambah CP
+          </button>
           <button type="button" id="btnAdd"
-            class="hidden font-subheadline bg-[#1C7C8C] hover:bg-[#156370] text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-xl gsm-box-shadow transition cursor-pointer">
+            class="hidden font-subheadline bg-[#1C7C8C] hover:bg-[#156370] text-white text-xs font-semibold px-3.5 py-2 rounded-xl gsm-box-shadow transition cursor-pointer">
             + Tambah Tautan
           </button>
           <button type="button" id="btnAuth"
-            class="font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">
+            class="font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
             Login Admin
           </button>
         </div>
       </div>
+
+      <!-- Navigasi Halaman per Bidang / Divisi -->
+      <div class="bg-[#361823]/90 border-t border-white/10">
+        <div id="divisionTabs" class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <!-- Tab halaman diisi otomatis oleh JS -->
+        </div>
+      </div>
     </header>
 
-    <!-- Hero Banner -->
-    <section class="max-w-6xl mx-auto px-4 pt-8 pb-4 text-center">
-      <span class="inline-block font-subheadline text-xs font-semibold tracking-wider uppercase bg-[#4A2331] text-white px-3.5 py-1 rounded-full gsm-box-shadow mb-3">
-        Kabinet Gema Eksplorasi
+    <!-- Hero Banner Dinamis per Halaman -->
+    <section class="max-w-6xl mx-auto px-4 pt-7 pb-3 text-center">
+      <span id="pageBadge" class="inline-block font-subheadline text-xs font-semibold tracking-wider uppercase bg-[#4A2331] text-white px-3.5 py-1 rounded-full gsm-box-shadow mb-2.5">
+        Bidang Kesekretariatan
       </span>
-      <h2 class="font-headline font-bold text-2xl md:text-4xl text-[#4A2331] gsm-text-shadow">
-        Direktori Berkas dan Tautan
+      <h2 id="pageTitle" class="font-headline font-bold text-2xl md:text-4xl text-[#4A2331] gsm-text-shadow">
+        Kesekretariatan
       </h2>
-      <p class="font-subheadline text-sm md:text-base text-[#3D262E] max-w-2xl mx-auto mt-2">
-        Pusat akses SOP, template surat menyurat, peminjaman inventaris &amp; ruangan, serta administrasi keuangan Himpunan Mahasiswa Fisika ITS.
+      <p id="pageSubtitle" class="font-subheadline text-sm md:text-base text-[#3D262E] max-w-2xl mx-auto mt-1.5">
+        Direktori SOP persuratan, pengajuan nomor surat &amp; sertifikat, proposal, LPJ, serta peminjaman inventaris dan sekretariat.
       </p>
     </section>
 
     <!-- Main Content -->
     <main class="max-w-6xl mx-auto px-4 py-4 pb-12">
+
+      <!-- Section Contact Person (CP) per Halaman -->
+      <section id="cpSection" class="mb-7">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-subheadline text-xs font-bold uppercase tracking-wider text-[#4A2331]">
+            Narahubung &amp; Pembagian Tugas
+          </h3>
+        </div>
+        <div id="cpGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Kartu CP diisi otomatis -->
+        </div>
+      </section>
+
       <!-- Search & Filter Bar -->
-      <div class="bg-white/85 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 gsm-box-shadow mb-7 flex flex-col md:flex-row gap-3">
+      <div class="bg-white/85 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 gsm-box-shadow mb-6 flex flex-col md:flex-row gap-3">
         <div class="relative flex-1">
           <input type="text" id="searchInput"
-            placeholder="Cari kebutuhan surat, SOP, template, atau PIC..."
+            placeholder="Cari kebutuhan surat, SOP, template, atau keterangan..."
             class="w-full pl-4 pr-4 py-2.5 rounded-xl bg-white border border-[#C4D6DE] focus:outline-none focus:ring-2 focus:ring-[#4A2331] text-sm text-slate-800" />
         </div>
         <select id="categoryFilter"
@@ -106,9 +133,9 @@
       </div>
 
       <!-- Loading Indicator -->
-      <div id="loader" class="text-center py-16">
+      <div id="loader" class="text-center py-14">
         <div class="inline-block w-9 h-9 border-4 border-[#4A2331] border-t-transparent rounded-full animate-spin"></div>
-        <p class="font-subheadline text-sm font-medium text-[#4A2331] mt-3">Memuat direktori kesekretariatan...</p>
+        <p class="font-subheadline text-sm font-medium text-[#4A2331] mt-3">Memuat direktori...</p>
       </div>
 
       <!-- Error Box -->
@@ -121,9 +148,10 @@
 
       <!-- Links Grid -->
       <div id="linksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
-      <p id="emptyState" class="hidden text-center font-subheadline text-[#4A2331] py-12 text-sm bg-white/60 rounded-2xl">
-        Tidak ada dokumen atau tautan yang cocok dengan pencarian.
-      </p>
+      <div id="emptyState" class="hidden text-center font-subheadline text-[#4A2331] py-12 px-4 text-sm bg-white/75 rounded-2xl gsm-box-shadow">
+        <p class="font-semibold text-base mb-1">Belum ada tautan berkas di halaman ini.</p>
+        <p class="text-xs text-slate-600">Admin dapat menambahkan SOP, template, atau database melalui tombol <strong>+ Tambah Tautan</strong> setelah login.</p>
+      </div>
     </main>
   </div>
 
@@ -144,8 +172,8 @@
   <!-- Modal Login Admin -->
   <div id="loginModal" class="fixed inset-0 bg-[#241218]/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 gsm-box-shadow border border-[#C4D6DE]">
-      <h3 class="font-subheadline text-lg font-bold text-[#4A2331] mb-1">Login Admin Kesekretariatan</h3>
-      <p class="text-xs text-slate-500 mb-4">Masuk untuk mengelola daftar tautan &amp; berkas.</p>
+      <h3 class="font-subheadline text-lg font-bold text-[#4A2331] mb-1">Login Admin</h3>
+      <p class="text-xs text-slate-500 mb-4">Masuk untuk mengelola tautan berkas dan narahubung.</p>
       <form id="loginForm" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
@@ -165,27 +193,48 @@
     </div>
   </div>
 
-  <!-- Modal Tambah / Edit Link -->
+  <!-- Modal Tambah / Edit Tautan -->
   <div id="formModal" class="fixed inset-0 bg-[#241218]/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 gsm-box-shadow border border-[#C4D6DE]">
       <h3 id="formModalTitle" class="font-subheadline text-lg font-bold text-[#4A2331] mb-4">Tambah Tautan Baru</h3>
       <form id="linkForm" class="space-y-3">
         <input type="hidden" id="itemId">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
-          <input type="text" id="itemKategori" list="kategoriList" placeholder="Contoh: Peminjaman Ruangan, Proposal & LPJ, Keuangan" required
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Halaman / Bidang / Divisi</label>
+          <input type="text" id="itemDivisi" list="divisiList" placeholder="Pilih atau ketik nama divisi baru..." required
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none">
+          <datalist id="divisiList">
+            <option value="Kesekretariatan">
+            <option value="Kebendaharaan">
+            <option value="Dalam Negeri">
+            <option value="PSDM">
+            <option value="Adkesma">
+            <option value="Hubungan Luar">
+            <option value="Media dan Informasi">
+            <option value="Kewirausahaan">
+            <option value="Riset dan Keprofesian">
+            <option value="Pengembangan Sosial">
+            <option value="BSO Physics Summit">
+          </datalist>
+          <p class="text-[11px] text-slate-500 mt-1">Ketik nama divisi baru jika ingin membuat tab halaman baru otomatis.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Berkas</label>
+          <input type="text" id="itemKategori" list="kategoriList" placeholder="Contoh: Pengajuan Nomor Surat, Peminjaman, SOP Keuangan" required
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#1C7C8C] outline-none">
           <datalist id="kategoriList">
-            <option value="Administrasi Umum">
-            <option value="Peminjaman Ruangan & Barang">
-            <option value="Surat Menyurat">
+            <option value="Administrasi & Persuratan">
+            <option value="Pengajuan Nomor Surat & Sertifikat">
             <option value="Proposal & LPJ">
-            <option value="Keuangan">
+            <option value="Peminjaman Ruangan & Inventaris">
+            <option value="SOP & Alur Keuangan">
+            <option value="Template RAB & SPJ">
+            <option value="Kas & Transparansi">
           </datalist>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kebutuhan / Dokumen</label>
-          <input type="text" id="itemKebutuhan" placeholder="Contoh: Template Surat Peminjaman BMA" required
+          <input type="text" id="itemKebutuhan" placeholder="Contoh: Form Pengajuan Nomor Surat" required
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#1C7C8C] outline-none">
         </div>
         <div>
@@ -195,7 +244,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan / Catatan</label>
-          <textarea id="itemKeterangan" rows="2" placeholder="Catatan penggunaan, syarat, atau kontak PIC..."
+          <textarea id="itemKeterangan" rows="2" placeholder="Catatan alur, syarat, atau ketentuan..."
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#1C7C8C] outline-none"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -206,10 +255,71 @@
     </div>
   </div>
 
+  <!-- Modal Tambah / Edit CP -->
+  <div id="contactModal" class="fixed inset-0 bg-[#241218]/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 gsm-box-shadow border border-[#C4D6DE]">
+      <h3 id="contactModalTitle" class="font-subheadline text-lg font-bold text-[#4A2331] mb-4">Edit Narahubung (CP)</h3>
+      <form id="contactForm" class="space-y-3">
+        <input type="hidden" id="cpId">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Halaman / Divisi</label>
+          <input type="text" id="cpDivisi" list="divisiList" required
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan</label>
+          <input type="text" id="cpJabatan" placeholder="Contoh: Sekretaris 2, Bendahara 1, Kadep Adkesma" required
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pengurus</label>
+          <input type="text" id="cpNama" placeholder="Contoh: Salwa (atau ketik Menyusul)" required
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp (kosongkan jika menyusul)</label>
+          <input type="text" id="cpWa" placeholder="Contoh: 081362192288"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Fokus Tugas / Wewenang</label>
+          <textarea id="cpTugas" rows="2" placeholder="Jelaskan ranah koordinasi CP ini..." required
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="closeContactBtn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+          <button type="submit" id="contactSubmitBtn" class="font-subheadline px-4 py-2 text-sm font-semibold bg-[#4A2331] hover:bg-[#361823] text-white rounded-xl">Simpan CP</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby3OgEWQiKRM0HBxNx8dGVRPj9Fj5mcPr4LNjcYqOiSa04_fbTytEVcU0Vf70fuKJu-ow/exec";
 
+    const DEFAULT_CONTACTS = [
+      { id: 'default-sekre-1', divisi: 'Kesekretariatan', jabatan: 'Sekretaris 1', nama: 'Salwa', wa: '081362192288', tugas: 'Administrasi persuratan, pengajuan nomor surat & sertifikat, proposal, dan LPJ.' },
+      { id: 'default-sekre-2', divisi: 'Kesekretariatan', jabatan: 'Sekretaris 2', nama: 'Menyusul', wa: '', tugas: 'Inventaris himpunan, peminjaman sekretariat, serta peminjaman ruangan & barang.' },
+      { id: 'default-bendahara-1', divisi: 'Kebendaharaan', jabatan: 'Bendahara 1', nama: 'Menyusul', wa: '', tugas: 'SOP kebendaharaan, penyusunan RAB, dan alur pengajuan dana (IKOMA / Ditmawa / Departemen).' },
+      { id: 'default-bendahara-2', divisi: 'Kebendaharaan', jabatan: 'Bendahara 2', nama: 'Menyusul', wa: '', tugas: 'Pelaporan SPJ keuangan, kas himpunan, dan transparansi keuangan.' }
+    ];
+
+    const PAGE_DESCRIPTIONS = {
+      'Kesekretariatan': {
+        badge: 'Bidang Kesekretariatan',
+        title: 'Kesekretariatan',
+        subtitle: 'Direktori SOP persuratan, pengajuan nomor surat & sertifikat, proposal, LPJ, serta peminjaman inventaris dan sekretariat.'
+      },
+      'Kebendaharaan': {
+        badge: 'Bidang Kebendaharaan',
+        title: 'Kebendaharaan',
+        subtitle: 'Direktori SOP keuangan, format RAB & SPJ, alur pengajuan dana, serta transparansi kas HIMASIKA ITS.'
+      }
+    };
+
     let allLinks = [];
+    let allContacts = [...DEFAULT_CONTACTS];
+    let currentDivision = 'Kesekretariatan';
     let isAdmin = false;
     let adminCreds = { username: '', password: '' };
 
@@ -222,92 +332,127 @@
         .replace(/'/g, '&#39;');
     }
 
-    function updateAdminUI() {
-      const btnAuth = document.getElementById('btnAuth');
-      const btnAdd = document.getElementById('btnAdd');
-      if (isAdmin) {
-        btnAuth.textContent = 'Logout Admin';
-        btnAuth.classList.add('bg-red-600/80');
-        btnAdd.classList.remove('hidden');
-      } else {
-        btnAuth.textContent = 'Login Admin';
-        btnAuth.classList.remove('bg-red-600/80');
-        btnAdd.classList.add('hidden');
+    function formatWaLink(wa) {
+      let clean = String(wa || '').replace(/[^0-9]/g, '');
+      if (!clean) return '';
+      if (clean.startsWith('0')) clean = '62' + clean.slice(1);
+      return 'https://wa.me/' + clean;
+    }
+
+    function getDivisionsList() {
+      const base = ['Kesekretariatan', 'Kebendaharaan'];
+      const fromLinks = allLinks.map(x => String(x.divisi || '').trim()).filter(Boolean);
+      const fromContacts = allContacts.map(x => String(x.divisi || '').trim()).filter(Boolean);
+      return [...new Set([...base, ...fromLinks, ...fromContacts])];
+    }
+
+    function renderDivisionTabs() {
+      const tabsEl = document.getElementById('divisionTabs');
+      const divisions = getDivisionsList();
+      if (!divisions.includes(currentDivision)) {
+        currentDivision = divisions[0];
       }
+
+      tabsEl.innerHTML = '';
+      divisions.forEach(div => {
+        const isActive = div === currentDivision;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = div;
+        btn.className = isActive
+          ? 'font-subheadline whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-bold bg-[#1C7C8C] text-white gsm-box-shadow transition cursor-pointer'
+          : 'font-subheadline whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition cursor-pointer';
+        btn.addEventListener('click', () => {
+          currentDivision = div;
+          window.location.hash = encodeURIComponent(div.toLowerCase());
+          document.getElementById('categoryFilter').value = 'ALL';
+          updatePageView();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function updatePageView() {
+      renderDivisionTabs();
+
+      const info = PAGE_DESCRIPTIONS[currentDivision] || {
+        badge: 'Departemen / Biro HIMASIKA ITS',
+        title: currentDivision,
+        subtitle: 'Direktori berkas, SOP, database, dan tautan kebutuhan ' + currentDivision + '.'
+      };
+
+      document.getElementById('pageBadge').textContent = info.badge;
+      document.getElementById('pageTitle').textContent = info.title;
+      document.getElementById('pageSubtitle').textContent = info.subtitle;
+
+      renderContacts();
+      populateCategories();
       renderLinks();
     }
 
-    function openLoginModal() {
-      const modal = document.getElementById('loginModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('loginUser').focus();
-    }
+    function renderContacts() {
+      const cpSection = document.getElementById('cpSection');
+      const cpGrid = document.getElementById('cpGrid');
+      const divContacts = allContacts.filter(c => String(c.divisi || '').toLowerCase() === currentDivision.toLowerCase());
 
-    function closeLoginModal() {
-      const modal = document.getElementById('loginModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function openFormModal(item) {
-      document.getElementById('formModalTitle').textContent = item ? 'Edit Tautan' : 'Tambah Tautan Baru';
-      document.getElementById('itemId').value = item ? item.id : '';
-      document.getElementById('itemKategori').value = item ? item.kategori : '';
-      document.getElementById('itemKebutuhan').value = item ? item.kebutuhan : '';
-      document.getElementById('itemLink').value = item ? item.link : '';
-      document.getElementById('itemKeterangan').value = item ? item.keterangan : '';
-      const modal = document.getElementById('formModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeFormModal() {
-      const modal = document.getElementById('formModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function fetchLinks() {
-      const loader = document.getElementById('loader');
-      const container = document.getElementById('linksContainer');
-      const errorBox = document.getElementById('errorBox');
-      const emptyState = document.getElementById('emptyState');
-
-      loader.classList.remove('hidden');
-      container.classList.add('hidden');
-      errorBox.classList.add('hidden');
-      emptyState.classList.add('hidden');
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-      try {
-        const res = await fetch(API_URL, { signal: controller.signal });
-        clearTimeout(timeoutId);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const json = await res.json();
-        if (json.status === 'success' && Array.isArray(json.data)) {
-          allLinks = json.data;
-          populateCategories();
-          renderLinks();
-        } else {
-          throw new Error(json.message || 'Format data Google Sheet tidak sesuai.');
-        }
-      } catch (err) {
-        clearTimeout(timeoutId);
-        document.getElementById('errorMessage').textContent =
-          'Gagal memuat data dari Google Sheet. Pastikan tab bernama "Links" dan Web App Apps Script sudah di-deploy dengan akses "Siapa saja (Anyone)".';
-        errorBox.classList.remove('hidden');
-      } finally {
-        loader.classList.add('hidden');
+      if (divContacts.length === 0 && !isAdmin) {
+        cpSection.classList.add('hidden');
+        return;
       }
+
+      cpSection.classList.remove('hidden');
+      cpGrid.innerHTML = '';
+
+      if (divContacts.length === 0 && isAdmin) {
+        cpGrid.innerHTML = `
+          <div class="col-span-full bg-white/75 rounded-2xl p-4 text-center text-xs text-slate-600 border border-white">
+            Belum ada narahubung untuk halaman <strong>${escapeHTML(currentDivision)}</strong>. Klik <strong>+ Tambah CP</strong> di atas untuk menambahkan.
+          </div>`;
+        return;
+      }
+
+      divContacts.forEach(cp => {
+        const waUrl = formatWaLink(cp.wa);
+        const isMenyusul = !waUrl || String(cp.nama || '').toLowerCase() === 'menyusul';
+
+        const adminBtns = isAdmin ? `
+          <div class="flex gap-2 mt-3 pt-2.5 border-t border-slate-200/70">
+            <button type="button" data-cp-action="edit" data-cp-id="${escapeHTML(cp.id)}"
+              class="flex-1 font-subheadline text-[11px] font-semibold py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 transition cursor-pointer">Edit CP</button>
+            <button type="button" data-cp-action="delete" data-cp-id="${escapeHTML(cp.id)}"
+              class="flex-1 font-subheadline text-[11px] font-semibold py-1 rounded-lg bg-red-100 text-red-800 hover:bg-red-200 transition cursor-pointer">Hapus CP</button>
+          </div>` : '';
+
+        const actionBtn = isMenyusul
+          ? `<span class="inline-block font-subheadline text-xs font-semibold px-3.5 py-2 rounded-xl bg-slate-200 text-slate-500">Kontak Menyusul</span>`
+          : `<a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-subheadline text-xs font-semibold px-4 py-2 rounded-xl bg-[#1C7C8C] hover:bg-[#156370] text-white transition">
+              Chat WhatsApp (${escapeHTML(cp.wa)}) ↗
+            </a>`;
+
+        cpGrid.innerHTML += `
+          <div class="bg-white/90 backdrop-blur-md rounded-2xl p-4 border border-white/80 gsm-box-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-subheadline text-xs font-bold uppercase tracking-wide text-[#1C7C8C]">${escapeHTML(cp.jabatan)}</span>
+                <span class="font-subheadline text-sm font-bold text-[#4A2331] bg-[#4A2331]/10 px-2.5 py-0.5 rounded-lg">${escapeHTML(cp.nama)}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed mt-2 mb-3">${escapeHTML(cp.tugas)}</p>
+            </div>
+            <div>
+              ${actionBtn}
+              ${adminBtns}
+            </div>
+          </div>
+        `;
+      });
     }
 
     function populateCategories() {
       const select = document.getElementById('categoryFilter');
       const currentVal = select.value;
-      const categories = [...new Set(allLinks.map(item => item.kategori).filter(Boolean))];
+      const divLinks = allLinks.filter(item => String(item.divisi || 'Kesekretariatan').toLowerCase() === currentDivision.toLowerCase());
+      const categories = [...new Set(divLinks.map(item => item.kategori).filter(Boolean))];
       select.innerHTML = '<option value="ALL">Semua Kategori</option>';
       categories.forEach(cat => {
         const opt = document.createElement('option');
@@ -322,18 +467,21 @@
       const container = document.getElementById('linksContainer');
       const emptyState = document.getElementById('emptyState');
       const errorBox = document.getElementById('errorBox');
+      const loader = document.getElementById('loader');
 
-      if (!errorBox.classList.contains('hidden')) return;
+      if (!errorBox.classList.contains('hidden') || !loader.classList.contains('hidden')) return;
 
       const search = document.getElementById('searchInput').value.toLowerCase();
       const catFilter = document.getElementById('categoryFilter').value;
 
       const filtered = allLinks.filter(item => {
+        const itemDiv = String(item.divisi || 'Kesekretariatan').toLowerCase();
+        const matchDiv = itemDiv === currentDivision.toLowerCase();
         const matchCat = catFilter === 'ALL' || item.kategori === catFilter;
         const matchText = String(item.kebutuhan || '').toLowerCase().includes(search) ||
                           String(item.keterangan || '').toLowerCase().includes(search) ||
                           String(item.kategori || '').toLowerCase().includes(search);
-        return matchCat && matchText;
+        return matchDiv && matchCat && matchText;
       });
 
       container.innerHTML = '';
@@ -378,6 +526,97 @@
       });
     }
 
+    function updateAdminUI() {
+      const btnAuth = document.getElementById('btnAuth');
+      const btnAdd = document.getElementById('btnAdd');
+      const btnAddContact = document.getElementById('btnAddContact');
+      if (isAdmin) {
+        btnAuth.textContent = 'Logout Admin';
+        btnAuth.classList.add('bg-red-600/80');
+        btnAdd.classList.remove('hidden');
+        btnAddContact.classList.remove('hidden');
+      } else {
+        btnAuth.textContent = 'Login Admin';
+        btnAuth.classList.remove('bg-red-600/80');
+        btnAdd.classList.add('hidden');
+        btnAddContact.classList.add('hidden');
+      }
+      updatePageView();
+    }
+
+    function toggleModal(id, show) {
+      const modal = document.getElementById(id);
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openFormModal(item) {
+      document.getElementById('formModalTitle').textContent = item ? 'Edit Tautan' : 'Tambah Tautan Baru';
+      document.getElementById('itemId').value = item ? item.id : '';
+      document.getElementById('itemDivisi').value = item ? (item.divisi || currentDivision) : currentDivision;
+      document.getElementById('itemKategori').value = item ? item.kategori : '';
+      document.getElementById('itemKebutuhan').value = item ? item.kebutuhan : '';
+      document.getElementById('itemLink').value = item ? item.link : '';
+      document.getElementById('itemKeterangan').value = item ? item.keterangan : '';
+      toggleModal('formModal', true);
+    }
+
+    function openContactModal(cp) {
+      document.getElementById('contactModalTitle').textContent = cp ? 'Edit Narahubung (CP)' : 'Tambah Narahubung Baru';
+      document.getElementById('cpId').value = cp ? cp.id : '';
+      document.getElementById('cpDivisi').value = cp ? cp.divisi : currentDivision;
+      document.getElementById('cpJabatan').value = cp ? cp.jabatan : '';
+      document.getElementById('cpNama').value = cp ? cp.nama : '';
+      document.getElementById('cpWa').value = cp ? cp.wa : '';
+      document.getElementById('cpTugas').value = cp ? cp.tugas : '';
+      toggleModal('contactModal', true);
+    }
+
+    async function fetchLinks() {
+      const loader = document.getElementById('loader');
+      const container = document.getElementById('linksContainer');
+      const errorBox = document.getElementById('errorBox');
+      const emptyState = document.getElementById('emptyState');
+
+      loader.classList.remove('hidden');
+      container.classList.add('hidden');
+      errorBox.classList.add('hidden');
+      emptyState.classList.add('hidden');
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const res = await fetch(API_URL, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (json.status === 'success' && Array.isArray(json.data)) {
+          allLinks = json.data;
+          if (Array.isArray(json.contacts) && json.contacts.length > 0) {
+            allContacts = json.contacts;
+          } else {
+            allContacts = [...DEFAULT_CONTACTS];
+          }
+          loader.classList.add('hidden');
+          updatePageView();
+        } else {
+          throw new Error(json.message || 'Format data Google Sheet tidak sesuai.');
+        }
+      } catch (err) {
+        clearTimeout(timeoutId);
+        loader.classList.add('hidden');
+        document.getElementById('errorMessage').textContent =
+          'Gagal memuat data dari Google Sheet. Pastikan tab bernama "Links" dan Web App Apps Script sudah di-deploy dengan akses "Siapa saja (Anyone)".';
+        errorBox.classList.remove('hidden');
+      }
+    }
+
     async function deleteLink(id) {
       if (!confirm('Yakin ingin menghapus tautan ini?')) return;
       try {
@@ -392,17 +631,43 @@
           })
         });
         const json = await res.json();
-        if (json.status === 'success') {
-          fetchLinks();
-        } else {
-          alert(json.message);
-        }
+        if (json.status === 'success') fetchLinks();
+        else alert(json.message);
       } catch (err) {
         alert('Gagal menghapus data.');
       }
     }
 
+    async function deleteContact(id) {
+      if (!confirm('Yakin ingin menghapus narahubung ini?')) return;
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'delete_contact',
+            id: id,
+            username: adminCreds.username,
+            password: adminCreds.password
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'success') fetchLinks();
+        else alert(json.message);
+      } catch (err) {
+        alert('Gagal menghapus CP.');
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      // Cek hash URL jika membuka langsung #kebendaharaan atau divisi lain
+      if (window.location.hash) {
+        const hashVal = decodeURIComponent(window.location.hash.replace('#', '')).trim();
+        if (hashVal) {
+          currentDivision = hashVal.charAt(0).toUpperCase() + hashVal.slice(1);
+        }
+      }
+
       const savedAuth = sessionStorage.getItem('himasika_admin');
       if (savedAuth) {
         try {
@@ -414,6 +679,8 @@
         }
       }
 
+      updatePageView();
+
       document.getElementById('btnAuth').addEventListener('click', () => {
         if (isAdmin) {
           isAdmin = false;
@@ -421,13 +688,16 @@
           sessionStorage.removeItem('himasika_admin');
           updateAdminUI();
         } else {
-          openLoginModal();
+          toggleModal('loginModal', true);
+          document.getElementById('loginUser').focus();
         }
       });
 
       document.getElementById('btnAdd').addEventListener('click', () => openFormModal(null));
-      document.getElementById('closeLoginBtn').addEventListener('click', closeLoginModal);
-      document.getElementById('closeFormBtn').addEventListener('click', closeFormModal);
+      document.getElementById('btnAddContact').addEventListener('click', () => openContactModal(null));
+      document.getElementById('closeLoginBtn').addEventListener('click', () => toggleModal('loginModal', false));
+      document.getElementById('closeFormBtn').addEventListener('click', () => toggleModal('formModal', false));
+      document.getElementById('closeContactBtn').addEventListener('click', () => toggleModal('contactModal', false));
       document.getElementById('btnRetry').addEventListener('click', fetchLinks);
       document.getElementById('searchInput').addEventListener('input', renderLinks);
       document.getElementById('categoryFilter').addEventListener('change', renderLinks);
@@ -441,6 +711,18 @@
           if (item) openFormModal(item);
         } else if (btn.getAttribute('data-action') === 'delete') {
           deleteLink(id);
+        }
+      });
+
+      document.getElementById('cpGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cp-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-cp-id');
+        if (btn.getAttribute('data-cp-action') === 'edit') {
+          const cp = allContacts.find(x => String(x.id) === String(id));
+          if (cp) openContactModal(cp);
+        } else if (btn.getAttribute('data-cp-action') === 'delete') {
+          deleteContact(id);
         }
       });
 
@@ -464,7 +746,7 @@
             isAdmin = true;
             adminCreds = { username, password };
             sessionStorage.setItem('himasika_admin', JSON.stringify(adminCreds));
-            closeLoginModal();
+            toggleModal('loginModal', false);
             updateAdminUI();
           } else {
             alert(json.message);
@@ -484,9 +766,11 @@
         btn.disabled = true;
 
         const id = document.getElementById('itemId').value;
+        const targetDiv = document.getElementById('itemDivisi').value.trim() || 'Kesekretariatan';
         const payload = {
           action: id ? 'edit' : 'add',
           id: id,
+          divisi: targetDiv,
           kategori: document.getElementById('itemKategori').value.trim(),
           kebutuhan: document.getElementById('itemKebutuhan').value.trim(),
           link: document.getElementById('itemLink').value.trim(),
@@ -503,7 +787,8 @@
           });
           const json = await res.json();
           if (json.status === 'success') {
-            closeFormModal();
+            currentDivision = targetDiv;
+            toggleModal('formModal', false);
             fetchLinks();
           } else {
             alert(json.message);
@@ -512,6 +797,47 @@
           alert('Gagal menyimpan data ke Google Sheet.');
         } finally {
           btn.textContent = 'Simpan';
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('contactSubmitBtn');
+        btn.textContent = 'Menyimpan...';
+        btn.disabled = true;
+
+        const targetDiv = document.getElementById('cpDivisi').value.trim() || currentDivision;
+        const payload = {
+          action: 'save_contact',
+          id: document.getElementById('cpId').value,
+          divisi: targetDiv,
+          jabatan: document.getElementById('cpJabatan').value.trim(),
+          nama: document.getElementById('cpNama').value.trim(),
+          wa: document.getElementById('cpWa').value.trim(),
+          tugas: document.getElementById('cpTugas').value.trim(),
+          username: adminCreds.username,
+          password: adminCreds.password
+        };
+
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (json.status === 'success') {
+            currentDivision = targetDiv;
+            toggleModal('contactModal', false);
+            fetchLinks();
+          } else {
+            alert(json.message);
+          }
+        } catch (err) {
+          alert('Gagal menyimpan data CP.');
+        } finally {
+          btn.textContent = 'Simpan CP';
           btn.disabled = false;
         }
       });
