@@ -5,19 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Kesekretariatan HIMASIKA ITS | #GemaEksplorasi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Bricolage Grotesque & Plus Jakarta Sans + CDN Neue Machina -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=neue-machina@400,700,800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --plum-dark: #4A2331;
-      --plum-mid: #754656;
-      --ice-blue: #C4D6DE;
-      --teal-accent: #1C7C8C;
-    }
-
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: linear-gradient(135deg, #D8E4E8 0%, #C6D5DC 45%, #B99CA6 80%, #8E6574 100%);
@@ -27,7 +19,6 @@
       overflow-x: hidden;
     }
 
-    /* Wireframe Topografi Background (Opacity 38% sesuai GSM) */
     .topo-bg {
       position: fixed;
       inset: 0;
@@ -38,15 +29,12 @@
       background-size: 600px 600px;
     }
 
-    /* Typography GSM */
     .font-headline {
       font-family: 'Neue Machina', 'Bricolage Grotesque', sans-serif;
     }
     .font-subheadline {
       font-family: 'Bricolage Grotesque', sans-serif;
     }
-
-    /* Shadow GSM Guideline: X=0, Y=4, Blur=4, Spread=0, Color=#000000 25% */
     .gsm-text-shadow {
       text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     }
@@ -59,11 +47,9 @@
   <div class="topo-bg"></div>
 
   <div>
-    <!-- Header Terpusat sesuai GSM -->
+    <!-- Header -->
     <header class="bg-[#4A2331]/90 backdrop-blur-md text-white border-b border-white/15 sticky top-0 z-30 gsm-box-shadow">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
-        
-        <!-- Kiri: Slot Logo Kabinet / HIMASIKA (Upload logo PNG ke repo GitHub) -->
         <div class="flex items-center gap-3">
           <img src="logo-himasika.png" alt="Logo HIMASIKA" onerror="this.style.display='none'"
             class="h-10 w-auto object-contain bg-white/10 rounded-lg p-1" />
@@ -77,22 +63,20 @@
           </div>
         </div>
 
-        <!-- Kanan: Tombol Admin -->
         <div class="flex items-center gap-2.5">
-          <button id="btnAdd" onclick="openFormModal()"
-            class="hidden font-subheadline bg-[#1C7C8C] hover:bg-[#156370] text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-xl gsm-box-shadow transition">
+          <button type="button" id="btnAdd"
+            class="hidden font-subheadline bg-[#1C7C8C] hover:bg-[#156370] text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-xl gsm-box-shadow transition cursor-pointer">
             + Tambah Tautan
           </button>
-          <button id="btnAuth" onclick="handleAuthClick()"
-            class="font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-xl transition">
+          <button type="button" id="btnAuth"
+            class="font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-xl transition cursor-pointer">
             Login Admin
           </button>
         </div>
-
       </div>
     </header>
 
-    <!-- Hero Banner Singkat -->
+    <!-- Hero Banner -->
     <section class="max-w-6xl mx-auto px-4 pt-8 pb-4 text-center">
       <span class="inline-block font-subheadline text-xs font-semibold tracking-wider uppercase bg-[#4A2331] text-white px-3.5 py-1 rounded-full gsm-box-shadow mb-3">
         Kabinet Gema Eksplorasi
@@ -110,11 +94,11 @@
       <!-- Search & Filter Bar -->
       <div class="bg-white/85 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 gsm-box-shadow mb-7 flex flex-col md:flex-row gap-3">
         <div class="relative flex-1">
-          <input type="text" id="searchInput" onkeyup="renderLinks()"
+          <input type="text" id="searchInput"
             placeholder="Cari kebutuhan surat, SOP, template, atau PIC..."
             class="w-full pl-4 pr-4 py-2.5 rounded-xl bg-white border border-[#C4D6DE] focus:outline-none focus:ring-2 focus:ring-[#4A2331] text-sm text-slate-800" />
         </div>
-        <select id="categoryFilter" onchange="renderLinks()"
+        <select id="categoryFilter"
           class="font-subheadline px-4 py-2.5 rounded-xl bg-white border border-[#C4D6DE] focus:outline-none focus:ring-2 focus:ring-[#1C7C8C] text-sm font-medium text-[#4A2331]">
           <option value="ALL">Semua Kategori</option>
         </select>
@@ -126,6 +110,14 @@
         <p class="font-subheadline text-sm font-medium text-[#4A2331] mt-3">Memuat direktori kesekretariatan...</p>
       </div>
 
+      <!-- Error Box -->
+      <div id="errorBox" class="hidden text-center bg-white/90 border border-red-300 rounded-2xl p-6 max-w-lg mx-auto gsm-box-shadow">
+        <p id="errorMessage" class="font-subheadline text-sm font-semibold text-red-700 mb-3"></p>
+        <button type="button" id="btnRetry" class="font-subheadline text-xs font-semibold bg-[#4A2331] text-white px-4 py-2 rounded-xl">
+          Muat Ulang Data
+        </button>
+      </div>
+
       <!-- Links Grid -->
       <div id="linksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
       <p id="emptyState" class="hidden text-center font-subheadline text-[#4A2331] py-12 text-sm bg-white/60 rounded-2xl">
@@ -134,7 +126,7 @@
     </main>
   </div>
 
-  <!-- Footer Terpusat sesuai GSM -->
+  <!-- Footer -->
   <footer class="bg-[#2B161E] text-white/90 py-5 px-4 border-t border-white/10">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
@@ -153,7 +145,7 @@
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 gsm-box-shadow border border-[#C4D6DE]">
       <h3 class="font-subheadline text-lg font-bold text-[#4A2331] mb-1">Login Admin Kesekretariatan</h3>
       <p class="text-xs text-slate-500 mb-4">Masuk untuk mengelola daftar tautan &amp; berkas.</p>
-      <form onsubmit="submitLogin(event)" class="space-y-3">
+      <form id="loginForm" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
           <input type="text" id="loginUser" required
@@ -165,7 +157,7 @@
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#4A2331] outline-none">
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeLoginModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+          <button type="button" id="closeLoginBtn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
           <button type="submit" id="loginSubmitBtn" class="font-subheadline px-4 py-2 text-sm font-semibold bg-[#4A2331] hover:bg-[#361823] text-white rounded-xl">Masuk</button>
         </div>
       </form>
@@ -176,7 +168,7 @@
   <div id="formModal" class="fixed inset-0 bg-[#241218]/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 gsm-box-shadow border border-[#C4D6DE]">
       <h3 id="formModalTitle" class="font-subheadline text-lg font-bold text-[#4A2331] mb-4">Tambah Tautan Baru</h3>
-      <form onsubmit="submitLinkForm(event)" class="space-y-3">
+      <form id="linkForm" class="space-y-3">
         <input type="hidden" id="itemId">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
@@ -206,7 +198,7 @@
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#1C7C8C] outline-none"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeFormModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+          <button type="button" id="closeFormBtn" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
           <button type="submit" id="formSubmitBtn" class="font-subheadline px-4 py-2 text-sm font-semibold bg-[#1C7C8C] hover:bg-[#156370] text-white rounded-xl">Simpan</button>
         </div>
       </form>
@@ -214,35 +206,100 @@
   </div>
 
   <script>
-    // URL Web App Google Apps Script sudah terpasang di sini:
     const API_URL = "https://script.google.com/macros/s/AKfycby3OgEWQiKRM0HBxNx8dGVRPj9Fj5mcPr4LNjcYqOiSa04_fbTytEVcU0Vf70fuKJu-ow/exec";
 
     let allLinks = [];
     let isAdmin = false;
     let adminCreds = { username: '', password: '' };
 
-    const savedAuth = sessionStorage.getItem('himasika_admin');
-    if (savedAuth) {
-      adminCreds = JSON.parse(savedAuth);
-      isAdmin = true;
-      updateAdminUI();
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateAdminUI() {
+      const btnAuth = document.getElementById('btnAuth');
+      const btnAdd = document.getElementById('btnAdd');
+      if (isAdmin) {
+        btnAuth.textContent = 'Logout Admin';
+        btnAuth.classList.add('bg-red-600/80');
+        btnAdd.classList.remove('hidden');
+      } else {
+        btnAuth.textContent = 'Login Admin';
+        btnAuth.classList.remove('bg-red-600/80');
+        btnAdd.classList.add('hidden');
+      }
+      renderLinks();
+    }
+
+    function openLoginModal() {
+      const modal = document.getElementById('loginModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('loginUser').focus();
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('loginModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openFormModal(item) {
+      document.getElementById('formModalTitle').textContent = item ? 'Edit Tautan' : 'Tambah Tautan Baru';
+      document.getElementById('itemId').value = item ? item.id : '';
+      document.getElementById('itemKategori').value = item ? item.kategori : '';
+      document.getElementById('itemKebutuhan').value = item ? item.kebutuhan : '';
+      document.getElementById('itemLink').value = item ? item.link : '';
+      document.getElementById('itemKeterangan').value = item ? item.keterangan : '';
+      const modal = document.getElementById('formModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFormModal() {
+      const modal = document.getElementById('formModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     async function fetchLinks() {
-      document.getElementById('loader').classList.remove('hidden');
-      document.getElementById('linksContainer').classList.add('hidden');
+      const loader = document.getElementById('loader');
+      const container = document.getElementById('linksContainer');
+      const errorBox = document.getElementById('errorBox');
+      const emptyState = document.getElementById('emptyState');
+
+      loader.classList.remove('hidden');
+      container.classList.add('hidden');
+      errorBox.classList.add('hidden');
+      emptyState.classList.add('hidden');
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
       try {
-        const res = await fetch(API_URL);
+        const res = await fetch(API_URL, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
-        if (json.status === 'success') {
+        if (json.status === 'success' && Array.isArray(json.data)) {
           allLinks = json.data;
           populateCategories();
           renderLinks();
+        } else {
+          throw new Error(json.message || 'Format data Google Sheet tidak sesuai.');
         }
       } catch (err) {
-        alert("Gagal memuat data. Pastikan nama tab di Google Sheet adalah 'Links' dan izin akses Web App sudah 'Siapa saja'.");
+        clearTimeout(timeoutId);
+        document.getElementById('errorMessage').textContent =
+          'Gagal memuat data dari Google Sheet. Pastikan tab bernama "Links" dan Web App Apps Script sudah di-deploy dengan akses "Siapa saja (Anyone)".';
+        errorBox.classList.remove('hidden');
       } finally {
-        document.getElementById('loader').classList.add('hidden');
+        loader.classList.add('hidden');
       }
     }
 
@@ -252,48 +309,214 @@
       const categories = [...new Set(allLinks.map(item => item.kategori).filter(Boolean))];
       select.innerHTML = '<option value="ALL">Semua Kategori</option>';
       categories.forEach(cat => {
-        select.innerHTML += `<option value="${cat}">${cat}</option>`;
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
       });
       if (categories.includes(currentVal)) select.value = currentVal;
     }
 
     function renderLinks() {
       const container = document.getElementById('linksContainer');
+      const emptyState = document.getElementById('emptyState');
+      const errorBox = document.getElementById('errorBox');
+
+      if (!errorBox.classList.contains('hidden')) return;
+
       const search = document.getElementById('searchInput').value.toLowerCase();
       const catFilter = document.getElementById('categoryFilter').value;
 
       const filtered = allLinks.filter(item => {
         const matchCat = catFilter === 'ALL' || item.kategori === catFilter;
-        const matchText = (item.kebutuhan || '').toLowerCase().includes(search) ||
-                          (item.keterangan || '').toLowerCase().includes(search) ||
-                          (item.kategori || '').toLowerCase().includes(search);
+        const matchText = String(item.kebutuhan || '').toLowerCase().includes(search) ||
+                          String(item.keterangan || '').toLowerCase().includes(search) ||
+                          String(item.kategori || '').toLowerCase().includes(search);
         return matchCat && matchText;
       });
 
       container.innerHTML = '';
       if (filtered.length === 0) {
         container.classList.add('hidden');
-        document.getElementById('emptyState').classList.remove('hidden');
+        emptyState.classList.remove('hidden');
         return;
       }
 
-      document.getElementById('emptyState').classList.add('hidden');
+      emptyState.classList.add('hidden');
       container.classList.remove('hidden');
 
       filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-white/80 gsm-box-shadow hover:-translate-y-0.5 transition flex flex-col justify-between';
+
         const adminControls = isAdmin ? `
           <div class="flex gap-2 mt-3 pt-3 border-t border-slate-200/70">
-            <button onclick='openFormModal(${JSON.stringify(item).replace(/'/g, "&#39;")})'
-              class="flex-1 font-subheadline text-xs font-semibold py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 transition">Edit</button>
-            <button onclick="deleteLink('${item.id}')"
-              class="flex-1 font-subheadline text-xs font-semibold py-1.5 rounded-lg bg-red-100 text-red-800 hover:bg-red-200 transition">Hapus</button>
+            <button type="button" data-action="edit" data-id="${escapeHTML(item.id)}"
+              class="flex-1 font-subheadline text-xs font-semibold py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 transition cursor-pointer">Edit</button>
+            <button type="button" data-action="delete" data-id="${escapeHTML(item.id)}"
+              class="flex-1 font-subheadline text-xs font-semibold py-1.5 rounded-lg bg-red-100 text-red-800 hover:bg-red-200 transition cursor-pointer">Hapus</button>
           </div>` : '';
 
-        container.innerHTML += `
-          <div class="bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-white/80 gsm-box-shadow hover:-translate-y-0.5 transition flex flex-col justify-between">
-            <div>
-              <span class="inline-block font-subheadline text-[11px] font-semibold text-[#1C7C8C] bg-[#1C7C8C]/10 px-2.5 py-0.5 rounded-md mb-2.5">
-                ${item.kategori || 'Umum'}
-              </span>
-              <h3 class="font-subheadline font-bold text-[#4A2331] text-base leading-snug mb-1.5">${item.kebutuhan}</h3>
-              <p class="text-xs text-
+        card.innerHTML = `
+          <div>
+            <span class="inline-block font-subheadline text-[11px] font-semibold text-[#1C7C8C] bg-[#1C7C8C]/10 px-2.5 py-0.5 rounded-md mb-2.5">
+              ${escapeHTML(item.kategori || 'Umum')}
+            </span>
+            <h3 class="font-subheadline font-bold text-[#4A2331] text-base leading-snug mb-1.5">${escapeHTML(item.kebutuhan)}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">${escapeHTML(item.keterangan || 'Tidak ada catatan tambahan.')}</p>
+          </div>
+          <div>
+            <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer"
+              class="block w-full text-center font-subheadline bg-gradient-to-r from-[#4A2331] to-[#1C7C8C] hover:opacity-95 text-white text-xs font-semibold py-2.5 rounded-xl transition">
+              Buka Dokumen / Tautan ↗
+            </a>
+            ${adminControls}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function deleteLink(id) {
+      if (!confirm('Yakin ingin menghapus tautan ini?')) return;
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'delete',
+            id: id,
+            username: adminCreds.username,
+            password: adminCreds.password
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          fetchLinks();
+        } else {
+          alert(json.message);
+        }
+      } catch (err) {
+        alert('Gagal menghapus data.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedAuth = sessionStorage.getItem('himasika_admin');
+      if (savedAuth) {
+        try {
+          adminCreds = JSON.parse(savedAuth);
+          isAdmin = true;
+          updateAdminUI();
+        } catch (e) {
+          sessionStorage.removeItem('himasika_admin');
+        }
+      }
+
+      document.getElementById('btnAuth').addEventListener('click', () => {
+        if (isAdmin) {
+          isAdmin = false;
+          adminCreds = { username: '', password: '' };
+          sessionStorage.removeItem('himasika_admin');
+          updateAdminUI();
+        } else {
+          openLoginModal();
+        }
+      });
+
+      document.getElementById('btnAdd').addEventListener('click', () => openFormModal(null));
+      document.getElementById('closeLoginBtn').addEventListener('click', closeLoginModal);
+      document.getElementById('closeFormBtn').addEventListener('click', closeFormModal);
+      document.getElementById('btnRetry').addEventListener('click', fetchLinks);
+      document.getElementById('searchInput').addEventListener('input', renderLinks);
+      document.getElementById('categoryFilter').addEventListener('change', renderLinks);
+
+      document.getElementById('linksContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        if (btn.getAttribute('data-action') === 'edit') {
+          const item = allLinks.find(x => String(x.id) === String(id));
+          if (item) openFormModal(item);
+        } else if (btn.getAttribute('data-action') === 'delete') {
+          deleteLink(id);
+        }
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('loginSubmitBtn');
+        btn.textContent = 'Memeriksa...';
+        btn.disabled = true;
+
+        const username = document.getElementById('loginUser').value.trim();
+        const password = document.getElementById('loginPass').value;
+
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'login', username, password })
+          });
+          const json = await res.json();
+          if (json.status === 'success') {
+            isAdmin = true;
+            adminCreds = { username, password };
+            sessionStorage.setItem('himasika_admin', JSON.stringify(adminCreds));
+            closeLoginModal();
+            updateAdminUI();
+          } else {
+            alert(json.message);
+          }
+        } catch (err) {
+          alert('Gagal terhubung ke server Apps Script saat login.');
+        } finally {
+          btn.textContent = 'Masuk';
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('linkForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('formSubmitBtn');
+        btn.textContent = 'Menyimpan...';
+        btn.disabled = true;
+
+        const id = document.getElementById('itemId').value;
+        const payload = {
+          action: id ? 'edit' : 'add',
+          id: id,
+          kategori: document.getElementById('itemKategori').value.trim(),
+          kebutuhan: document.getElementById('itemKebutuhan').value.trim(),
+          link: document.getElementById('itemLink').value.trim(),
+          keterangan: document.getElementById('itemKeterangan').value.trim(),
+          username: adminCreds.username,
+          password: adminCreds.password
+        };
+
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (json.status === 'success') {
+            closeFormModal();
+            fetchLinks();
+          } else {
+            alert(json.message);
+          }
+        } catch (err) {
+          alert('Gagal menyimpan data ke Google Sheet.');
+        } finally {
+          btn.textContent = 'Simpan';
+          btn.disabled = false;
+        }
+      });
+
+      fetchLinks();
+    });
+  </script>
+</body>
+</html>
