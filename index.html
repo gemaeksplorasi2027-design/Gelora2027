@@ -29,7 +29,6 @@
       background-size: 600px 600px;
     }
 
-    /* Neue Machina khusus huruf saja sesuai aturan GSM */
     .font-headline {
       font-family: 'Neue Machina', 'Bricolage Grotesque', sans-serif;
     }
@@ -50,10 +49,8 @@
   <div class="topo-bg"></div>
 
   <div>
-    <!-- Header Ringkas & Collapsible di HP -->
     <header class="bg-[#4A2331]/95 backdrop-blur-md text-white border-b border-white/15 sticky top-0 z-30 gsm-box-shadow">
       <div class="max-w-6xl mx-auto px-4 py-2.5 md:py-3 flex items-center justify-between gap-3">
-        <!-- Logo & Judul -->
         <div class="flex items-center gap-2.5 min-w-0">
           <img src="logo.png" alt="Logo HIMASIKA" onerror="this.style.display='none'"
             class="h-9 md:h-11 w-auto object-contain rounded-lg shrink-0" />
@@ -72,7 +69,6 @@
           </div>
         </div>
 
-        <!-- Tombol Toggle Buka/Tutup Header (Muncul di HP) -->
         <button type="button" id="btnToggleHeader" aria-expanded="false"
           class="md:hidden inline-flex items-center gap-1.5 font-subheadline text-xs font-semibold bg-white/15 hover:bg-white/25 border border-white/20 text-white px-3 py-1.5 rounded-xl shrink-0 transition cursor-pointer">
           <span id="toggleHeaderLabel">Menu</span>
@@ -81,7 +77,6 @@
           </svg>
         </button>
 
-        <!-- Tombol Admin (Desktop) -->
         <div class="hidden md:flex items-center gap-2">
           <button type="button" data-trigger="add-contact"
             class="admin-only hidden font-subheadline bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
@@ -98,13 +93,10 @@
         </div>
       </div>
 
-      <!-- Panel Collapsible: Navigasi Bidang & Tombol Admin Mobile -->
       <div id="headerDrawer" class="hidden md:block bg-[#361823]/95 border-t border-white/10">
         <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-          <!-- Tab Halaman -->
           <div id="divisionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
 
-          <!-- Tombol Admin di dalam Drawer HP -->
           <div class="flex md:hidden items-center gap-2 pt-2 border-t border-white/10">
             <button type="button" data-trigger="add-contact"
               class="admin-only hidden flex-1 font-subheadline bg-white/15 text-white text-xs font-semibold py-2 rounded-xl text-center">
@@ -123,7 +115,6 @@
       </div>
     </header>
 
-    <!-- Hero Banner -->
     <section class="max-w-6xl mx-auto px-4 pt-6 pb-2 text-center">
       <span id="pageBadge" class="inline-block font-subheadline text-xs font-semibold tracking-wider uppercase bg-[#4A2331] text-white px-3.5 py-1 rounded-full gsm-box-shadow mb-2">
         Bidang Sekretaris
@@ -135,14 +126,19 @@
         Direktori SOP persuratan, pengajuan nomor surat &amp; sertifikat, proposal, LPJ, serta peminjaman inventaris dan sekretariat.
       </p>
 
-      <!-- Tombol Pindah Halaman Cepat (Non-sticky, nyaman di HP) -->
       <div id="inlineDivisionPills" class="flex flex-wrap justify-center gap-2 mt-4"></div>
     </section>
 
-    <!-- Main Content -->
     <main class="max-w-6xl mx-auto px-4 py-4 pb-12">
 
-      <!-- Section Contact Person (CP) -->
+      <!-- Banner Peringatan Koneksi (muncul hanya jika gagal sinkron dengan Google Sheet) -->
+      <div id="syncWarning" class="hidden mb-5 bg-amber-50/95 border border-amber-300 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 gsm-box-shadow">
+        <p id="syncWarningText" class="text-xs text-amber-900 font-medium"></p>
+        <button type="button" id="btnRetryBanner" class="shrink-0 font-subheadline text-xs font-semibold bg-amber-700 hover:bg-amber-800 text-white px-3.5 py-1.5 rounded-xl cursor-pointer">
+          Coba Sinkron Ulang
+        </button>
+      </div>
+
       <section id="cpSection" class="mb-7">
         <div class="flex items-center justify-between mb-2.5">
           <h3 class="font-subheadline text-xs font-bold uppercase tracking-wider text-[#4A2331]">
@@ -152,7 +148,6 @@
         <div id="cpGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- Search & Filter Bar -->
       <div class="bg-white/85 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 gsm-box-shadow mb-6 flex flex-col md:flex-row gap-3">
         <div class="relative flex-1">
           <input type="text" id="searchInput"
@@ -165,13 +160,11 @@
         </select>
       </div>
 
-      <!-- Loading Indicator -->
       <div id="loader" class="text-center py-14">
         <div class="inline-block w-9 h-9 border-4 border-[#4A2331] border-t-transparent rounded-full animate-spin"></div>
         <p class="font-subheadline text-sm font-medium text-[#4A2331] mt-3">Memuat direktori...</p>
       </div>
 
-      <!-- Error Box -->
       <div id="errorBox" class="hidden text-center bg-white/90 border border-red-300 rounded-2xl p-6 max-w-lg mx-auto gsm-box-shadow">
         <p id="errorMessage" class="font-subheadline text-sm font-semibold text-red-700 mb-3"></p>
         <button type="button" id="btnRetry" class="font-subheadline text-xs font-semibold bg-[#4A2331] text-white px-4 py-2 rounded-xl">
@@ -179,7 +172,6 @@
         </button>
       </div>
 
-      <!-- Links Grid -->
       <div id="linksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 hidden"></div>
       <div id="emptyState" class="hidden text-center font-subheadline text-[#4A2331] py-12 px-4 text-sm bg-white/75 rounded-2xl gsm-box-shadow">
         <p class="font-semibold text-base mb-1">Tidak ada dokumen atau tautan yang cocok.</p>
@@ -188,7 +180,6 @@
     </main>
   </div>
 
-  <!-- Footer -->
   <footer class="bg-[#2B161E] text-white/90 py-5 px-4 border-t border-white/10">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
@@ -201,6 +192,9 @@
       </div>
     </div>
   </footer>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] bg-[#4A2331] text-white text-xs font-subheadline font-semibold px-4 py-3 rounded-xl gsm-box-shadow border border-white/20"></div>
 
   <!-- Modal Login Admin -->
   <div id="loginModal" class="fixed inset-0 bg-[#241218]/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
@@ -272,7 +266,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">URL / Link</label>
-          <input type="url" id="itemLink" placeholder="https://docs.google.com/..." required
+          <input type="text" id="itemLink" inputmode="url" placeholder="https://docs.google.com/... atau its.id/..." required
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-[#1C7C8C] outline-none">
         </div>
         <div>
@@ -337,9 +331,7 @@
       { id: 'default-bendahara-2', divisi: 'Bendahara', jabatan: 'Bendahara 2', nama: 'Menyusul', wa: '', tugas: 'Pelaporan SPJ keuangan, kas himpunan, dan transparansi keuangan.' }
     ];
 
-    // Daftar berkas dasar siap diisi link-nya oleh Admin
     const STARTER_LINKS = [
-      // SEKRETARIS
       { id: 'starter-sek-1', divisi: 'Sekretaris', kategori: 'Administrasi & Persuratan', kebutuhan: 'Buku Pegangan HIMASIKA ITS', link: '', keterangan: 'Pedoman utama tata kelola administrasi, persuratan, dan alur birokrasi HIMASIKA ITS.' },
       { id: 'starter-sek-2', divisi: 'Sekretaris', kategori: 'Administrasi & Persuratan', kebutuhan: 'SOP & Pengajuan Nomor Surat / Sertifikat', link: '', keterangan: 'Alur dan formulir permintaan nomor surat resmi maupun nomor sertifikat kegiatan.' },
       { id: 'starter-sek-3', divisi: 'Sekretaris', kategori: 'Proposal & LPJ', kebutuhan: 'SOP Proposal dan LPJ Kegiatan', link: '', keterangan: 'Ketentuan sistematika penulisan, alur asistensi, dan batas waktu pengumpulan Proposal & LPJ.' },
@@ -355,7 +347,6 @@
       { id: 'starter-sek-13', divisi: 'Sekretaris', kategori: 'Persuratan Lainnya', kebutuhan: 'Template Surat Undangan & Pengantar Sertifikat', link: '', keterangan: 'Format surat undangan sambutan Kahima serta surat pengantar sertifikat.' },
       { id: 'starter-sek-14', divisi: 'Sekretaris', kategori: 'Database & Notulensi', kebutuhan: 'Template Notulensi & Database Fungsionaris', link: '', keterangan: 'Format standar notulensi rapat/forum resmi serta database pengurus aktif.' },
 
-      // BENDAHARA
       { id: 'starter-ben-1', divisi: 'Bendahara', kategori: 'SOP & Alur Keuangan', kebutuhan: 'SOP Keuangan HIMASIKA ITS', link: '', keterangan: 'Panduan pengelolaan keuangan, bukti transaksi sah, dan pertanggungjawaban dana.' },
       { id: 'starter-ben-2', divisi: 'Bendahara', kategori: 'SOP & Alur Keuangan', kebutuhan: 'Alur Pengajuan Dana IKOMA / Ditmawa', link: '', keterangan: 'Prosedur dan kelengkapan berkas pengajuan dana kemahasiswaan ke IKOMA atau Ditmawa.' },
       { id: 'starter-ben-3', divisi: 'Bendahara', kategori: 'SOP & Alur Keuangan', kebutuhan: 'Alur Pengajuan Dana Departemen', link: '', keterangan: 'Tata cara pengajuan anggaran kegiatan melalui Departemen Fisika ITS.' },
@@ -384,12 +375,50 @@
     let isAdmin = false;
     let adminCreds = { username: '', password: '' };
     let isHeaderOpen = false;
+    let toastTimer = null;
 
     function normalizeDivision(raw) {
       const val = String(raw || '').trim();
       if (!val || val.toLowerCase() === 'kesekretariatan') return 'Sekretaris';
       if (val.toLowerCase() === 'kebendaharaan') return 'Bendahara';
       return val;
+    }
+
+    function normalizeUrl(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed || trimmed === '#') return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function sanitizeHref(raw) {
+      const url = normalizeUrl(raw);
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          return parsed.href;
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function setSyncWarning(msg) {
+      const banner = document.getElementById('syncWarning');
+      const text = document.getElementById('syncWarningText');
+      if (msg) {
+        text.textContent = msg;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
     }
 
     function getDismissedStarters() {
@@ -421,7 +450,25 @@
       let clean = String(wa || '').replace(/[^0-9]/g, '');
       if (!clean) return '';
       if (clean.startsWith('0')) clean = '62' + clean.slice(1);
+      else if (clean.startsWith('8')) clean = '62' + clean;
       return 'https://wa.me/' + clean;
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const rawText = await res.text();
+      if (!res.ok) {
+        throw new Error('HTTP ' + res.status + ' dari Apps Script.');
+      }
+      try {
+        return JSON.parse(rawText);
+      } catch (e) {
+        throw new Error('Apps Script mengembalikan HTML, bukan JSON. Cek Deploy Versi baru & akses "Siapa saja" (Anyone).');
+      }
     }
 
     function setHeaderDrawer(open) {
@@ -475,7 +522,6 @@
       divisions.forEach(div => {
         const isActive = div === currentDivision;
 
-        // Tab di dalam Header
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = div;
@@ -485,7 +531,6 @@
         btn.addEventListener('click', () => selectDivision(div));
         tabsEl.appendChild(btn);
 
-        // Pill cepat di bawah Hero
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.textContent = div;
@@ -620,7 +665,8 @@
       container.classList.remove('hidden');
 
       filtered.forEach(item => {
-        const hasUrl = item.link && String(item.link).trim() !== '' && String(item.link).trim() !== '#';
+        const safeHref = sanitizeHref(item.link);
+        const hasUrl = Boolean(safeHref);
         const card = document.createElement('div');
         card.className = 'bg-white/90 backdrop-blur-md rounded-2xl p-5 border border-white/80 gsm-box-shadow hover:-translate-y-0.5 transition flex flex-col justify-between';
 
@@ -635,7 +681,7 @@
           </div>` : '';
 
         const mainAction = hasUrl
-          ? `<a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer"
+          ? `<a href="${escapeHTML(safeHref)}" target="_blank" rel="noopener noreferrer"
               class="block w-full text-center font-subheadline bg-gradient-to-r from-[#4A2331] to-[#1C7C8C] hover:opacity-95 text-white text-xs font-semibold py-2.5 rounded-xl transition">
               Buka Dokumen / Tautan ↗
             </a>`
@@ -724,10 +770,13 @@
     }
 
     function mergeWithStarterLinks(sheetRows) {
-      const normalizedSheet = sheetRows.map(r => ({
-        ...r,
-        divisi: normalizeDivision(r.divisi)
-      }));
+      const normalizedSheet = sheetRows
+        .filter(r => r && String(r.kebutuhan || '').trim() !== '')
+        .map(r => ({
+          ...r,
+          divisi: normalizeDivision(r.divisi)
+        }));
+
       const existingNames = new Set(
         normalizedSheet.map(r => normalizeDivision(r.divisi).toLowerCase() + '::' + String(r.kebutuhan || '').trim().toLowerCase())
       );
@@ -751,15 +800,26 @@
       container.classList.add('hidden');
       errorBox.classList.add('hidden');
       emptyState.classList.add('hidden');
+      setSyncWarning('');
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 15000);
 
       try {
-        const res = await fetch(API_URL, { signal: controller.signal });
+        const res = await fetch(API_URL + '?t=' + Date.now(), {
+          signal: controller.signal
+        });
         clearTimeout(timeoutId);
+        const rawText = await res.text();
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const json = await res.json();
+
+        let json;
+        try {
+          json = JSON.parse(rawText);
+        } catch (e) {
+          throw new Error('Respons server bukan JSON (cek Deploy Apps Script: Versi baru & akses "Siapa saja").');
+        }
+
         if (json.status === 'success' && Array.isArray(json.data)) {
           allLinks = mergeWithStarterLinks(json.data);
           if (Array.isArray(json.contacts) && json.contacts.length > 0) {
@@ -778,8 +838,8 @@
       } catch (err) {
         clearTimeout(timeoutId);
         loader.classList.add('hidden');
-        // Tetap tampilkan starter links & CP agar web tetap bisa dipakai walau offline
         allLinks = mergeWithStarterLinks([]);
+        setSyncWarning('Belum tersambung ke Google Sheet (' + (err.name === 'AbortError' ? 'timeout 15 detik' : err.message) + '). Menampilkan data cadangan lokal.');
         updatePageView();
       }
     }
@@ -795,42 +855,40 @@
       }
 
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'delete',
-            id: id,
-            username: adminCreds.username,
-            password: adminCreds.password
-          })
+        const json = await apiPost({
+          action: 'delete',
+          id: id,
+          username: adminCreds.username,
+          password: adminCreds.password
         });
-        const json = await res.json();
-        if (json.status === 'success') fetchLinks();
-        else alert(json.message);
+        if (json.status === 'success') {
+          showToast('Tautan berhasil dihapus.');
+          fetchLinks();
+        } else {
+          alert(json.message);
+        }
       } catch (err) {
-        alert('Gagal menghapus data.');
+        alert('Gagal menghapus data: ' + err.message);
       }
     }
 
     async function deleteContact(id) {
       if (!confirm('Yakin ingin menghapus narahubung ini?')) return;
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'delete_contact',
-            id: id,
-            username: adminCreds.username,
-            password: adminCreds.password
-          })
+        const json = await apiPost({
+          action: 'delete_contact',
+          id: id,
+          username: adminCreds.username,
+          password: adminCreds.password
         });
-        const json = await res.json();
-        if (json.status === 'success') fetchLinks();
-        else alert(json.message);
+        if (json.status === 'success') {
+          showToast('CP berhasil dihapus.');
+          fetchLinks();
+        } else {
+          alert(json.message);
+        }
       } catch (err) {
-        alert('Gagal menghapus CP.');
+        alert('Gagal menghapus CP: ' + err.message);
       }
     }
 
@@ -856,12 +914,10 @@
       allLinks = mergeWithStarterLinks([]);
       updatePageView();
 
-      // Toggle buka/tutup header di HP
       document.getElementById('btnToggleHeader').addEventListener('click', () => {
         setHeaderDrawer(!isHeaderOpen);
       });
 
-      // Delegasi tombol header (Desktop & Mobile)
       document.querySelectorAll('.auth-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           setHeaderDrawer(false);
@@ -870,6 +926,7 @@
             adminCreds = { username: '', password: '' };
             sessionStorage.removeItem('himasika_admin');
             updateAdminUI();
+            showToast('Berhasil logout.');
           } else {
             toggleModal('loginModal', true);
             document.getElementById('loginUser').focus();
@@ -889,6 +946,7 @@
       document.getElementById('closeFormBtn').addEventListener('click', () => toggleModal('formModal', false));
       document.getElementById('closeContactBtn').addEventListener('click', () => toggleModal('contactModal', false));
       document.getElementById('btnRetry').addEventListener('click', fetchLinks);
+      document.getElementById('btnRetryBanner').addEventListener('click', fetchLinks);
       document.getElementById('searchInput').addEventListener('input', renderLinks);
       document.getElementById('categoryFilter').addEventListener('change', renderLinks);
 
@@ -926,23 +984,20 @@
         const password = document.getElementById('loginPass').value;
 
         try {
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'login', username, password })
-          });
-          const json = await res.json();
+          const json = await apiPost({ action: 'login', username, password });
           if (json.status === 'success') {
             isAdmin = true;
             adminCreds = { username, password };
             sessionStorage.setItem('himasika_admin', JSON.stringify(adminCreds));
             toggleModal('loginModal', false);
             updateAdminUI();
+            showToast('Login admin berhasil.');
+            fetchLinks();
           } else {
             alert(json.message);
           }
         } catch (err) {
-          alert('Gagal terhubung ke server Apps Script saat login.');
+          alert('Gagal terhubung ke Apps Script saat login: ' + err.message);
         } finally {
           btn.textContent = 'Masuk';
           btn.disabled = false;
@@ -951,6 +1006,14 @@
 
       document.getElementById('linkForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+
+        const safeUrl = sanitizeHref(document.getElementById('itemLink').value);
+        if (!safeUrl) {
+          alert('Format URL tidak valid. Contoh: https://docs.google.com/... atau its.id/...');
+          document.getElementById('itemLink').focus();
+          return;
+        }
+
         const btn = document.getElementById('formSubmitBtn');
         btn.textContent = 'Menyimpan...';
         btn.disabled = true;
@@ -965,29 +1028,25 @@
           divisi: targetDiv,
           kategori: document.getElementById('itemKategori').value.trim(),
           kebutuhan: document.getElementById('itemKebutuhan').value.trim(),
-          link: document.getElementById('itemLink').value.trim(),
+          link: safeUrl,
           keterangan: document.getElementById('itemKeterangan').value.trim(),
           username: adminCreds.username,
           password: adminCreds.password
         };
 
         try {
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          const json = await res.json();
+          const json = await apiPost(payload);
           if (json.status === 'success') {
             if (isStarter) dismissStarter(rawId);
             currentDivision = targetDiv;
             toggleModal('formModal', false);
-            fetchLinks();
+            showToast(json.message || 'Tautan tersimpan!');
+            await fetchLinks();
           } else {
             alert(json.message);
           }
         } catch (err) {
-          alert('Gagal menyimpan data ke Google Sheet.');
+          alert('Gagal menyimpan tautan: ' + err.message);
         } finally {
           btn.textContent = 'Simpan';
           btn.disabled = false;
@@ -1014,21 +1073,17 @@
         };
 
         try {
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          const json = await res.json();
+          const json = await apiPost(payload);
           if (json.status === 'success') {
             currentDivision = targetDiv;
             toggleModal('contactModal', false);
-            fetchLinks();
+            showToast(json.message || 'CP tersimpan!');
+            await fetchLinks();
           } else {
             alert(json.message);
           }
         } catch (err) {
-          alert('Gagal menyimpan data CP. Pastikan Apps Script sudah di-deploy ke Versi baru.');
+          alert('Gagal menyimpan data CP: ' + err.message);
         } finally {
           btn.textContent = 'Simpan CP';
           btn.disabled = false;
