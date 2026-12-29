@@ -131,7 +131,6 @@
 
     <main class="max-w-6xl mx-auto px-4 py-4 pb-12">
 
-      <!-- Banner Peringatan Koneksi (muncul hanya jika gagal sinkron dengan Google Sheet) -->
       <div id="syncWarning" class="hidden mb-5 bg-amber-50/95 border border-amber-300 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 gsm-box-shadow">
         <p id="syncWarningText" class="text-xs text-amber-900 font-medium"></p>
         <button type="button" id="btnRetryBanner" class="shrink-0 font-subheadline text-xs font-semibold bg-amber-700 hover:bg-amber-800 text-white px-3.5 py-1.5 rounded-xl cursor-pointer">
@@ -193,10 +192,8 @@
     </div>
   </footer>
 
-  <!-- Toast Notifikasi -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] bg-[#4A2331] text-white text-xs font-subheadline font-semibold px-4 py-3 rounded-xl gsm-box-shadow border border-white/20"></div>
 
-  <!-- Modal Login Admin -->
   <div id="loginModal" class="fixed inset-0 bg-[#241218]/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 gsm-box-shadow border border-[#C4D6DE]">
       <h3 class="font-subheadline text-lg font-bold text-[#4A2331] mb-1">Login Admin</h3>
@@ -220,7 +217,6 @@
     </div>
   </div>
 
-  <!-- Modal Tambah / Edit Tautan -->
   <div id="formModal" class="fixed inset-0 bg-[#241218]/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 gsm-box-shadow border border-[#C4D6DE]">
       <h3 id="formModalTitle" class="font-subheadline text-lg font-bold text-[#4A2331] mb-4">Tambah Tautan Baru</h3>
@@ -282,7 +278,6 @@
     </div>
   </div>
 
-  <!-- Modal Tambah / Edit CP -->
   <div id="contactModal" class="fixed inset-0 bg-[#241218]/65 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 gsm-box-shadow border border-[#C4D6DE]">
       <h3 id="contactModalTitle" class="font-subheadline text-lg font-bold text-[#4A2331] mb-4">Edit Narahubung (CP)</h3>
@@ -322,7 +317,7 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycby3OgEWQiKRM0HBxNx8dGVRPj9Fj5mcPr4LNjcYqOiSa04_fbTytEVcU0Vf70fuKJu-ow/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbx9_xLMYyejPqpmKtOLgyxThwMJNH9Li7yj-sofjTh43M0dBVk9bm8YZMYsRR45c_Wk1A/exec";
 
     const DEFAULT_CONTACTS = [
       { id: 'default-sekre-1', divisi: 'Sekretaris', jabatan: 'Sekretaris 1', nama: 'Salwa', wa: '081362192288', tugas: 'Administrasi persuratan, pengajuan nomor surat & sertifikat, proposal, dan LPJ.' },
